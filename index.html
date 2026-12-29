@@ -1,4 +1,4 @@
-<!DOCTYPE html>Q
+<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
@@ -272,7 +272,7 @@
         </button>
       </div>
       <div class="flex flex-wrap items-center gap-2 ml-auto">
-        <span id="cloudStatusBadge" class="text-[11px] text-white/65">☁️ Đã lưu</span>
+        <button id="cloudStatusBadge" type="button" onclick="openCloudSetupModal()" class="text-[11px] text-white/75 hover:text-[#C8A97E] underline decoration-dotted underline-offset-4 transition" title="Nhấn để cấu hình lưu dữ liệu trên GitHub / Cloud">☁️ Đang kiểm tra lưu trữ...</button>
         <button id="adminBarDiscardBtn" type="button" onclick="confirmDiscardAdminChanges()" class="hidden px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/85 transition font-medium" title="Hủy các thay đổi chưa lưu">
           ↩️ Hoàn tác
         </button>
@@ -1167,9 +1167,220 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: OTP GMAIL CONFIGURATION ==================== -->
+  <div id="otpMailSetupModal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-2xl max-h-[92vh] rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xl flex flex-col overflow-hidden my-auto">
+      <div class="px-5 sm:px-7 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest accent-text font-semibold">Khôi phục mật khẩu qua Gmail</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-medium">Cấu Hình Gửi OTP Từ Gmail Admin</h3>
+        </div>
+        <button type="button" onclick="closeModal('otpMailSetupModal')" class="p-2 rounded-full hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Gmail gửi đi (Admin)</label>
+            <input id="otpSenderEmailInput" type="email" oninput="refreshAppsScriptPreview()" placeholder="anhpius.cr@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên hiển thị người gửi</label>
+            <input id="otpSenderNameInput" type="text" placeholder="Pius Nguyễn Studio" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="otpProvAppsScriptBtn" type="button" onclick="switchOtpProviderView('apps_script')" class="p-3.5 rounded-2xl border text-left transition">
+            <p class="text-xs font-semibold">Google Apps Script (Khuyên dùng)</p>
+            <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">Miễn phí, gửi trực tiếp từ chính Gmail của bạn.</p>
+          </button>
+          <button id="otpProvEmailJsBtn" type="button" onclick="switchOtpProviderView('emailjs')" class="p-3.5 rounded-2xl border text-left transition">
+            <p class="text-xs font-semibold">EmailJS</p>
+            <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">Liên kết Gmail qua dịch vụ EmailJS.</p>
+          </button>
+        </div>
+
+        <!-- Panel Apps Script -->
+        <div id="otpPanelAppsScript" class="space-y-3.5 p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Web App URL (sau khi Deploy)</label>
+              <input id="otpAppsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Mã bí mật (Secret)</label>
+              <input id="otpAppsScriptSecretInput" type="text" oninput="refreshAppsScriptPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold">Mã Google Apps Script (dán vào script.new):</span>
+            <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1.5 rounded-lg accent-bg text-[#0D0D0F] text-[11px] font-semibold">📋 Sao chép mã Script</button>
+          </div>
+          <pre id="otpAppsScriptCodePreview" class="p-3 rounded-xl bg-[#0D0D0F] text-[11px] text-emerald-300 font-mono overflow-x-auto max-h-44"></pre>
+        </div>
+
+        <!-- Panel EmailJS -->
+        <div id="otpPanelEmailJs" class="hidden space-y-3 p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Service ID</label>
+              <input id="otpEmailJsServiceInput" type="text" placeholder="service_xxx" class="w-full px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Template ID</label>
+              <input id="otpEmailJsTemplateInput" type="text" placeholder="template_xxx" class="w-full px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Public Key</label>
+              <input id="otpEmailJsPublicKeyInput" type="text" placeholder="public_xxx" class="w-full px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+            </div>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
+          <input id="otpAllowDemoCheckbox" type="checkbox" class="w-4 h-4 accent-[#C8A97E]" />
+          <span>Cho phép hiện mã OTP thử nghiệm trên màn hình nếu chưa gắn link gửi Gmail</span>
+        </label>
+
+        <!-- Test Send -->
+        <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-2.5">
+          <label class="block text-xs font-semibold">Gửi thử email OTP kiểm tra kết nối</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="otpTestRecipientInput" type="email" placeholder="Nhập Gmail nhận thử..." class="flex-1 px-3.5 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs" />
+            <button id="otpTestSendBtn" type="button" onclick="sendTestOtpEmail()" class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600 transition shrink-0">🚀 Gửi thử OTP ngay</button>
+          </div>
+          <p id="otpTestResultMsg" class="hidden text-xs"></p>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-3.5 border-t border-[var(--border-subtle)] flex justify-end gap-2 bg-[var(--bg-secondary)]/40 shrink-0">
+        <button type="button" onclick="closeModal('otpMailSetupModal')" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs">Đóng</button>
+        <button type="button" onclick="saveOtpMailConfig()" class="px-5 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold">Áp dụng cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GITHUB PAGES & CLOUD STORAGE SETUP ==================== -->
+  <div id="cloudSetupModal" class="hidden fixed inset-0 z-[72] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xl flex flex-col overflow-hidden my-auto">
+      <div class="px-5 sm:px-7 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest accent-text font-semibold">Lưu trữ dữ liệu cho GitHub Pages</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-medium">Kết Nối Lưu Dữ Liệu Bền Vững</h3>
+        </div>
+        <button type="button" onclick="closeModal('cloudSetupModal')" class="p-2 rounded-full hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="px-5 sm:px-7 pt-2.5 border-b border-[var(--border-subtle)] flex gap-2 overflow-x-auto shrink-0">
+        <button type="button" data-cloud-tab="github" onclick="switchCloudSetupTab('github')" class="cloud-tab-btn px-4 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap">1. Lưu thẳng lên GitHub Repo</button>
+        <button type="button" data-cloud-tab="firebase" onclick="switchCloudSetupTab('firebase')" class="cloud-tab-btn px-4 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap">2. Lưu Cloud Realtime (Firebase)</button>
+        <button type="button" data-cloud-tab="manual" onclick="switchCloudSetupTab('manual')" class="cloud-tab-btn px-4 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap">3. Tải file portfolio-data.json</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div id="cloudSetupCurrentBanner" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs text-[var(--text-secondary)] leading-relaxed">
+          <strong class="text-amber-300">Tại sao GitHub Pages chưa tự lưu được?</strong> GitHub Pages chỉ là web tĩnh (không có sẵn máy chủ cơ sở dữ liệu). Hãy chọn 1 trong 3 cách dưới đây để mọi thay đổi của bạn được lưu vĩnh viễn cho tất cả khách truy cập.
+        </div>
+
+        <!-- TAB 1: GITHUB REPO DIRECT SYNC -->
+        <div id="cloudTabGithub" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3.5">
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Web sẽ tự động ghi file <code class="px-1.5 py-0.5 rounded bg-black/30 accent-text">portfolio-data.json</code> thẳng vào kho GitHub của bạn mỗi khi bạn nhấn <strong>💾 Lưu thao tác</strong>. Khách mở link GitHub Pages sẽ tự động thấy dữ liệu mới nhất!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">GitHub Username *</label>
+                <input id="ghOwnerInput" type="text" placeholder="VD: piusnguyen" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên Repository *</label>
+                <input id="ghRepoInput" type="text" placeholder="VD: portfolio" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Nhánh (Branch)</label>
+                <input id="ghBranchInput" type="text" value="main" placeholder="main" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">GitHub Personal Access Token (Quyền Contents: Read &amp; Write) *</label>
+              <input id="ghTokenInput" type="password" placeholder="github_pat_... hoặc ghp_..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono" />
+              <p class="text-[11px] text-[var(--text-secondary)] mt-1.5">
+                Tạo nhanh tại <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong> (chọn đúng repo web của bạn, cấp quyền <strong>Contents: Read and write</strong>). Token chỉ giữ tạm trong phiên làm việc hiện tại để bảo mật.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="connectGitHubAndSaveNow()" class="px-5 py-2.5 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition">
+                🐙 Kết nối &amp; Lưu ngay lên GitHub
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FIREBASE CLOUD REALTIME -->
+        <div id="cloudTabFirebase" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3.5">
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <strong class="text-emerald-400">Khuyên dùng nếu muốn lưu cả tài khoản khách đăng ký mới:</strong> Tạo dự án miễn phí tại <strong>console.firebase.google.com</strong> → bật <strong>Authentication (Anonymous)</strong> &amp; <strong>Firestore Database</strong> → dán đoạn cấu hình JSON vào ô bên dưới.
+            </p>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Dán Firebase Config (JSON hoặc object JS)</label>
+              <textarea id="customFirebaseJsonInput" rows="6" placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "ten-du-an.firebaseapp.com",&#10;  "projectId": "ten-du-an",&#10;  "storageBucket": "ten-du-an.appspot.com",&#10;  "messagingSenderId": "123456789",&#10;  "appId": "1:123456789:web:abcdef"&#10;}' class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-mono"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="copyFirebaseCodeSnippet()" class="px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium">
+                📋 Sao chép mã dán vào index.html
+              </button>
+              <button type="button" onclick="connectCustomFirebaseNow()" class="px-5 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                ☁️ Kết nối Firebase &amp; Lưu ngay
+              </button>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)]">
+              💡 Để web trên GitHub tự kết nối vĩnh viễn cho mọi khách truy cập, hãy mở file <strong>index.html</strong> trên GitHub và dán đoạn mã vừa sao chép vào mục <code>CUSTOM_FIREBASE_CONFIG</code> ở đầu phần <code>&lt;script&gt;</code>.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 3: MANUAL PORTFOLIO-DATA.JSON -->
+        <div id="cloudTabManual" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3.5">
+            <h4 class="text-sm font-semibold">Cập nhật thủ công siêu đơn giản (Không cần Token hay Firebase)</h4>
+            <ol class="list-decimal list-inside text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed">
+              <li>Nhấn nút bên dưới để tải tệp <strong class="accent-text">portfolio-data.json</strong> chứa toàn bộ ảnh, tiêu đề, thiết bị, bố cục và thành viên mới nhất bạn vừa chỉnh sửa.</li>
+              <li>Mở kho GitHub của bạn → chọn <strong>Add file → Upload files</strong> → kéo thả tệp <strong>portfolio-data.json</strong> vào cùng thư mục với <code>index.html</code> rồi nhấn <strong>Commit changes</strong>.</li>
+              <li>Đợi GitHub Pages cập nhật (~30 giây) và tải lại trang — mọi thay đổi sẽ hiển thị cho tất cả mọi người!</li>
+            </ol>
+            <div class="pt-1">
+              <button type="button" onclick="exportPortfolioDataJsonForGitHub()" class="w-full py-3 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+                ⬇️ Tải tệp portfolio-data.json để up lên GitHub
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 bg-[var(--bg-secondary)]/40 shrink-0">
+        <span id="cloudSetupFooterStatus" class="text-[11px] text-[var(--text-secondary)]"></span>
+        <button type="button" onclick="closeModal('cloudSetupModal')" class="px-5 py-2 rounded-xl border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SCRIPT: FIREBASE + FULL APPLICATION LOGIC ==================== -->
   <script>
     (function () {
+    // ==================== 0. CẤU HÌNH CLOUD CHO GITHUB PAGES ====================
+    // Khi chạy web trên GitHub Pages, dán cấu hình Firebase Web App của bạn vào đây để lưu dữ liệu thời gian thực:
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
     // ==================== 1. DEFAULT DATA (18 CLIENT ALBUMS + CONFIG) ====================
     function getDefaultConfig() {
       return {
@@ -1472,10 +1683,150 @@
     let currentLightboxPhotoIdx = 0;
     let mdEditingMemberId = null;
     let mdEditingPhotos = [];
+    let bookingCalYear = null;
+    let bookingCalMonth = null;
+    let db = null;
     let auth = null;
     let currentUser = null;
     let fb = null;
+    let loadedFromStaticJson = false;
     const appId = typeof __app_id !== "undefined" ? __app_id : "pius-portfolio-v3";
+
+    // Cấu hình đồng bộ trực tiếp lên GitHub Repo (chỉ lưu trong bộ nhớ phiên để bảo mật Token)
+    const githubSync = {
+      owner: "",
+      repo: "",
+      branch: "main",
+      path: "portfolio-data.json",
+      token: ""
+    };
+
+    function detectGitHubPagesRepo() {
+      try {
+        const host = window.location.hostname || "";
+        const pathParts = (window.location.pathname || "/").split("/").filter(Boolean);
+        if (host.endsWith(".github.io")) {
+          const owner = host.replace(/\.github\.io$/i, "");
+          const repo = pathParts.length > 0 && !pathParts[0].includes(".") ? pathParts[0] : `${owner}.github.io`;
+          if (!githubSync.owner) githubSync.owner = owner;
+          if (!githubSync.repo) githubSync.repo = repo;
+        }
+      } catch (e) {
+        console.warn("Detect GitHub repo skip:", e);
+      }
+    }
+
+    function isGitHubSyncConfigured() {
+      return Boolean(githubSync.owner && githubSync.repo && githubSync.token);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function normalizeLoadedSiteConfig(rawCfg = {}) {
+      const merged = { ...getDefaultConfig(), ...rawCfg };
+      if (!merged.googleDrive) {
+        merged.googleDrive = { defaultFolderUrl: "", apiKey: "", clientId: "" };
+      }
+      merged.otpMailConfig = {
+        ...getDefaultConfig().otpMailConfig,
+        ...(merged.otpMailConfig || {})
+      };
+      if (Array.isArray(merged.gearList) && merged.gearList.length > 0 && typeof merged.gearList[0] === "string") {
+        merged.gearList = merged.gearList.map((name, i) => ({
+          id: "gear-legacy-" + i,
+          icon: "📷",
+          category: "Thiết bị",
+          name,
+          description: ""
+        }));
+      }
+      return merged;
+    }
+
+    async function loadPortfolioDataJsonFromHost() {
+      try {
+        const res = await fetch(`./portfolio-data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return false;
+        const parsed = await res.json();
+        if (!parsed || typeof parsed !== "object") return false;
+        if (parsed.siteConfig) siteConfig = normalizeLoadedSiteConfig(parsed.siteConfig);
+        if (Array.isArray(parsed.albums)) albums = parsed.albums;
+        if (Array.isArray(parsed.members)) members = parsed.members;
+        savedConfigSnapshot = deepClone(siteConfig);
+        savedAlbumsSnapshot = deepClone(albums);
+        savedMembersSnapshot = deepClone(members);
+        loadedFromStaticJson = true;
+        applyAccentColor();
+        renderAll();
+        updateCloudStatus("🐙 Đã tải từ portfolio-data.json");
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function saveAllToGitHubRepo() {
+      if (!isGitHubSyncConfigured()) return { ok: false, error: "Chưa cấu hình GitHub Repo hoặc Token." };
+      const owner = encodeURIComponent(githubSync.owner.trim());
+      const repo = encodeURIComponent(githubSync.repo.trim());
+      const branch = (githubSync.branch || "main").trim();
+      const filePath = githubSync.path || "portfolio-data.json";
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+      const headers = {
+        Authorization: `Bearer ${githubSync.token.trim()}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        // Lấy SHA hiện tại nếu file portfolio-data.json đã tồn tại
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        } else if (getRes.status !== 404) {
+          const errJson = await getRes.json().catch(() => ({}));
+          return { ok: false, error: errJson.message || `Không đọc được repo (HTTP ${getRes.status})` };
+        }
+
+        const payloadJson = JSON.stringify({
+          siteConfig,
+          albums,
+          members,
+          updatedAt: Date.now()
+        }, null, 2);
+
+        const bodyObj = {
+          message: `Cập nhật dữ liệu Portfolio (${new Date().toLocaleString("vi-VN")})`,
+          content: utf8ToBase64(payloadJson),
+          branch
+        };
+        if (sha) bodyObj.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(bodyObj)
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          return { ok: false, error: errJson.message || `Lỗi ghi GitHub (HTTP ${putRes.status})` };
+        }
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err.message || "Lỗi kết nối tới GitHub API." };
+      }
+    }
 
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -1633,7 +1984,21 @@
       if (dirty) {
         updateCloudStatus(`● ${count} thao tác chưa lưu`);
       } else if (lastSavedTimeStr) {
-        updateCloudStatus(db && currentUser ? `☁️ Đã lưu lúc ${lastSavedTimeStr}` : `✓ Đã lưu phiên (${lastSavedTimeStr})`);
+        updateCloudStatus(
+          db && currentUser
+            ? `☁️ Đã lưu Cloud lúc ${lastSavedTimeStr}`
+            : isGitHubSyncConfigured()
+              ? `🐙 Đã đẩy GitHub lúc ${lastSavedTimeStr}`
+              : `⚠️ Chưa gắn Cloud (${lastSavedTimeStr})`
+        );
+      } else if (db && currentUser) {
+        updateCloudStatus("☁️ Đã kết nối Cloud");
+      } else if (isGitHubSyncConfigured()) {
+        updateCloudStatus(`🐙 GitHub: ${githubSync.owner}/${githubSync.repo}`);
+      } else if (loadedFromStaticJson) {
+        updateCloudStatus("📄 GitHub JSON · Nhấn để cài lưu");
+      } else {
+        updateCloudStatus("⚠️ Chưa kết nối lưu trữ");
       }
     }
 
@@ -1657,11 +2022,29 @@
       return "fb_" + (h >>> 0).toString(16);
     }
 
-    async function initFirebase() {
+    function getEffectiveFirebaseConfig(overrideConfig = null) {
+      if (overrideConfig && overrideConfig.apiKey && overrideConfig.projectId) {
+        return overrideConfig;
+      }
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const parsed = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        } catch (e) {
+          console.warn("Invalid __firebase_config:", e);
+        }
+      }
+      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+        return CUSTOM_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    async function initFirebase(overrideConfig = null) {
       try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          updateCloudStatus("⚡ Chế độ cục bộ");
-          return;
+        const firebaseConfig = getEffectiveFirebaseConfig(overrideConfig);
+        if (!firebaseConfig) {
+          return false;
         }
         const [appMod, authMod, fsMod] = await Promise.all([
           import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
@@ -1669,18 +2052,18 @@
           import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
         ]);
         fb = fsMod;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = appMod.initializeApp(firebaseConfig);
+        const appName = overrideConfig ? "pius-custom-runtime-" + Date.now() : undefined;
+        const app = appName ? appMod.initializeApp(firebaseConfig, appName) : appMod.initializeApp(firebaseConfig);
         auth = authMod.getAuth(app);
         db = fsMod.getFirestore(app);
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+        if (!overrideConfig && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
           await authMod.signInWithCustomToken(auth, __initial_auth_token);
         } else {
           await authMod.signInAnonymously(auth);
         }
         currentUser = auth.currentUser;
-        if (!currentUser) return;
+        if (!currentUser) return false;
 
         updateCloudStatus("☁️ Đã kết nối Cloud");
 
@@ -1690,25 +2073,7 @@
           if (snap.exists()) {
             // Không ghi đè nếu Admin đang có thay đổi cấu hình chưa lưu
             if (isAdmin && configDirty) return;
-            const data = snap.data();
-            siteConfig = { ...getDefaultConfig(), ...data };
-            if (!siteConfig.googleDrive) {
-              siteConfig.googleDrive = { defaultFolderUrl: "", apiKey: "", clientId: "" };
-            }
-            siteConfig.otpMailConfig = {
-              ...getDefaultConfig().otpMailConfig,
-              ...(siteConfig.otpMailConfig || {})
-            };
-            // Chuẩn hóa gearList nếu dữ liệu cũ đang là mảng chuỗi
-            if (Array.isArray(siteConfig.gearList) && siteConfig.gearList.length > 0 && typeof siteConfig.gearList[0] === "string") {
-              siteConfig.gearList = siteConfig.gearList.map((name, i) => ({
-                id: "gear-legacy-" + i,
-                icon: "📷",
-                category: "Thiết bị",
-                name,
-                description: ""
-              }));
-            }
+            siteConfig = normalizeLoadedSiteConfig(snap.data());
             savedConfigSnapshot = deepClone(siteConfig);
             applyAccentColor();
             renderAll();
@@ -1773,10 +2138,26 @@
             renderCmsTabContent();
           }
         }, (err) => console.error("Members snapshot error:", err));
+        return true;
       } catch (e) {
         console.error("Firebase init fallback:", e);
-        updateCloudStatus("⚡ Chế độ cục bộ");
+        db = null;
+        currentUser = null;
+        updateCloudStatus("⚠️ Lỗi kết nối Firebase");
+        return false;
       }
+    }
+
+    async function initStorageAndSync() {
+      detectGitHubPagesRepo();
+      const connectedFirebase = await initFirebase();
+      if (!connectedFirebase) {
+        const loadedJson = await loadPortfolioDataJsonFromHost();
+        if (!loadedJson) {
+          updateCloudStatus("⚠️ Chưa kết nối lưu trữ");
+        }
+      }
+      updateSaveButtonsUI();
     }
 
     async function saveConfigToCloud() {
@@ -1857,49 +2238,68 @@
         return;
       }
 
+      // Kiểm tra xem đã kết nối Firebase Firestore hoặc GitHub Sync chưa
+      const hasFirestore = Boolean(db && fb && currentUser);
+      const hasGitHub = isGitHubSyncConfigured();
+
+      if (!hasFirestore && !hasGitHub) {
+        showToast("Web đang chạy tĩnh trên GitHub — hãy chọn cách lưu dữ liệu trong cửa sổ vừa mở!", "error");
+        openCloudSetupModal("github");
+        return;
+      }
+
       isSavingChanges = true;
       updateSaveButtonsUI();
 
       let allOk = true;
+      let errMsg = "";
 
-      if (configDirty) {
-        const ok = await saveConfigToCloud();
-        if (ok) configDirty = false;
-        else allOk = false;
-      }
-
-      for (const albId of Array.from(dirtyAlbumIds)) {
-        const alb = albums.find(a => a.id === albId);
-        if (!alb) {
-          dirtyAlbumIds.delete(albId);
-          continue;
+      if (hasFirestore) {
+        if (configDirty) {
+          const ok = await saveConfigToCloud();
+          if (ok) configDirty = false;
+          else allOk = false;
         }
-        const ok = await saveAlbumToCloud(alb);
-        if (ok) dirtyAlbumIds.delete(albId);
-        else allOk = false;
-      }
 
-      for (const albId of Array.from(deletedAlbumIds)) {
-        const ok = await deleteAlbumFromCloud(albId);
-        if (ok) deletedAlbumIds.delete(albId);
-        else allOk = false;
-      }
-
-      for (const memId of Array.from(dirtyMemberIds)) {
-        const mem = members.find(m => m.id === memId);
-        if (!mem) {
-          dirtyMemberIds.delete(memId);
-          continue;
+        for (const albId of Array.from(dirtyAlbumIds)) {
+          const alb = albums.find(a => a.id === albId);
+          if (!alb) {
+            dirtyAlbumIds.delete(albId);
+            continue;
+          }
+          const ok = await saveAlbumToCloud(alb);
+          if (ok) dirtyAlbumIds.delete(albId);
+          else allOk = false;
         }
-        const ok = await saveMemberToCloud(mem);
-        if (ok) dirtyMemberIds.delete(memId);
-        else allOk = false;
-      }
 
-      for (const memId of Array.from(deletedMemberIds)) {
-        const ok = await deleteMemberFromCloud(memId);
-        if (ok) deletedMemberIds.delete(memId);
-        else allOk = false;
+        for (const albId of Array.from(deletedAlbumIds)) {
+          const ok = await deleteAlbumFromCloud(albId);
+          if (ok) deletedAlbumIds.delete(albId);
+          else allOk = false;
+        }
+
+        for (const memId of Array.from(dirtyMemberIds)) {
+          const mem = members.find(m => m.id === memId);
+          if (!mem) {
+            dirtyMemberIds.delete(memId);
+            continue;
+          }
+          const ok = await saveMemberToCloud(mem);
+          if (ok) dirtyMemberIds.delete(memId);
+          else allOk = false;
+        }
+
+        for (const memId of Array.from(deletedMemberIds)) {
+          const ok = await deleteMemberFromCloud(memId);
+          if (ok) deletedMemberIds.delete(memId);
+          else allOk = false;
+        }
+      } else if (hasGitHub) {
+        const res = await saveAllToGitHubRepo();
+        if (!res.ok) {
+          allOk = false;
+          errMsg = res.error || "Không đẩy được lên GitHub.";
+        }
       }
 
       isSavingChanges = false;
@@ -1908,11 +2308,150 @@
         const now = new Date();
         lastSavedTimeStr = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         clearAllDirtyFlags();
-        showToast(db && currentUser ? "✓ Đã lưu toàn bộ thao tác lên Cloud!" : "✓ Đã lưu toàn bộ thao tác trong phiên này!");
+        showToast(
+          hasFirestore
+            ? "✓ Đã lưu toàn bộ thao tác lên Firebase Cloud!"
+            : "✓ Đã lưu trực tiếp lên GitHub (portfolio-data.json)! Web sẽ cập nhật sau ~30-60 giây."
+        );
       } else {
         updateSaveButtonsUI();
-        showToast("Một số thao tác chưa lưu được lên Cloud. Vui lòng thử lại!", "error");
+        showToast(errMsg || "Một số thao tác chưa lưu được. Vui lòng kiểm tra kết nối và thử lại!", "error");
       }
+    };
+
+    // ==================== 2.5 CLOUD & GITHUB PAGES SETUP MODAL ====================
+    window.openCloudSetupModal = function(tab = "github") {
+      detectGitHubPagesRepo();
+      const ownerEl = document.getElementById("ghOwnerInput");
+      const repoEl = document.getElementById("ghRepoInput");
+      const branchEl = document.getElementById("ghBranchInput");
+      const tokenEl = document.getElementById("ghTokenInput");
+      if (ownerEl) ownerEl.value = githubSync.owner || "";
+      if (repoEl) repoEl.value = githubSync.repo || "";
+      if (branchEl) branchEl.value = githubSync.branch || "main";
+      if (tokenEl) tokenEl.value = githubSync.token || "";
+
+      const footerStatus = document.getElementById("cloudSetupFooterStatus");
+      if (footerStatus) {
+        if (db && currentUser) {
+          footerStatus.innerHTML = `<span class="text-emerald-400 font-semibold">✓ Đang kết nối Firebase Cloud (Realtime)</span>`;
+        } else if (isGitHubSyncConfigured()) {
+          footerStatus.innerHTML = `<span class="text-emerald-400 font-semibold">✓ Đang kết nối GitHub: ${escapeHtml(githubSync.owner)}/${escapeHtml(githubSync.repo)}</span>`;
+        } else {
+          footerStatus.innerHTML = `<span class="text-amber-300">Chưa kết nối máy chủ lưu trữ — thay đổi chỉ tạm có trong tab hiện tại.</span>`;
+        }
+      }
+
+      switchCloudSetupTab(tab);
+      document.getElementById("cloudSetupModal").classList.remove("hidden");
+    };
+
+    window.switchCloudSetupTab = function(tab = "github") {
+      document.querySelectorAll(".cloud-tab-btn").forEach(btn => {
+        const active = btn.dataset.cloudTab === tab;
+        btn.className = `cloud-tab-btn px-4 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap ${active ? "border-[#C8A97E] accent-text" : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`;
+      });
+      document.getElementById("cloudTabGithub").classList.toggle("hidden", tab !== "github");
+      document.getElementById("cloudTabFirebase").classList.toggle("hidden", tab !== "firebase");
+      document.getElementById("cloudTabManual").classList.toggle("hidden", tab !== "manual");
+    };
+
+    window.connectGitHubAndSaveNow = async function() {
+      const owner = document.getElementById("ghOwnerInput").value.trim();
+      const repo = document.getElementById("ghRepoInput").value.trim();
+      const branch = document.getElementById("ghBranchInput").value.trim() || "main";
+      const token = document.getElementById("ghTokenInput").value.trim();
+
+      if (!owner || !repo || !token) {
+        showToast("Vui lòng nhập đủ GitHub Username, Tên Repository và Personal Access Token!", "error");
+        return;
+      }
+
+      githubSync.owner = owner;
+      githubSync.repo = repo;
+      githubSync.branch = branch;
+      githubSync.token = token;
+
+      showToast("⏳ Đang đẩy dữ liệu portfolio-data.json lên GitHub...");
+      const res = await saveAllToGitHubRepo();
+      if (res.ok) {
+        const now = new Date();
+        lastSavedTimeStr = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        clearAllDirtyFlags();
+        closeModal("cloudSetupModal");
+        showToast("✓ Đã lưu thành công lên GitHub (portfolio-data.json)! Đợi ~30-60s để GitHub Pages cập nhật.");
+      } else {
+        showToast("Lỗi lưu lên GitHub: " + res.error, "error");
+      }
+    };
+
+    function parseLooseFirebaseConfig(rawStr) {
+      const str = String(rawStr || "").trim();
+      if (!str) return null;
+      const braceStart = str.indexOf("{");
+      const braceEnd = str.lastIndexOf("}");
+      const snippet = braceStart >= 0 && braceEnd > braceStart ? str.slice(braceStart, braceEnd + 1) : str;
+      try {
+        return JSON.parse(snippet);
+      } catch (e) {
+        // Hỗ trợ dán trực tiếp JS object không có ngoặc kép ở key từ Firebase Console
+        try {
+          const jsonified = snippet
+            .replace(/\/\/.*$/gm, "")
+            .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+            .replace(/'/g, '"')
+            .replace(/,\s*}/g, "}");
+          return JSON.parse(jsonified);
+        } catch (err) {
+          return null;
+        }
+      }
+    }
+
+    window.copyFirebaseCodeSnippet = function() {
+      const parsed = parseLooseFirebaseConfig(document.getElementById("customFirebaseJsonInput").value);
+      if (!parsed || !parsed.apiKey || !parsed.projectId) {
+        showToast("Vui lòng dán Firebase Config hợp lệ (có apiKey & projectId) trước!", "error");
+        return;
+      }
+      const code = `const CUSTOM_FIREBASE_CONFIG = ${JSON.stringify(parsed, null, 2)};`;
+      if (copyTextToClipboard(code)) {
+        showToast("✓ Đã sao chép! Hãy dán đè lên CUSTOM_FIREBASE_CONFIG ở đầu <script> trong index.html.");
+      } else {
+        showToast("Không thể sao chép tự động, vui lòng copy thủ công.", "error");
+      }
+    };
+
+    window.connectCustomFirebaseNow = async function() {
+      const parsed = parseLooseFirebaseConfig(document.getElementById("customFirebaseJsonInput").value);
+      if (!parsed || !parsed.apiKey || !parsed.projectId) {
+        showToast("Firebase Config không hợp lệ (thiếu apiKey hoặc projectId)!", "error");
+        return;
+      }
+      showToast("⏳ Đang kết nối tới Firebase Firestore...");
+      const ok = await initFirebase(parsed);
+      if (!ok) {
+        showToast("Không kết nối được Firebase! Hãy kiểm tra đã bật Anonymous Auth & Firestore Rules chưa.", "error");
+        return;
+      }
+      // Lưu toàn bộ dữ liệu hiện tại lên Firestore
+      configDirty = true;
+      albums.forEach(a => dirtyAlbumIds.add(a.id));
+      members.forEach(m => dirtyMemberIds.add(m.id));
+      closeModal("cloudSetupModal");
+      await commitAllAdminChanges();
+    };
+
+    window.exportPortfolioDataJsonForGitHub = function() {
+      const payload = JSON.stringify({ siteConfig, albums, members, updatedAt: Date.now() }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portfolio-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("✓ Đã tải portfolio-data.json! Hãy upload file này lên repo GitHub cùng chỗ với index.html.");
     };
 
     function discardAllAdminChanges(silent = false) {
@@ -3213,6 +3752,13 @@
           `}
         </section>
       `;
+    }
+
+    function getMinBookingDate() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + 1);
+      return d;
     }
 
     function formatDateDDMMYYYY(dateObj) {
@@ -5470,6 +6016,30 @@
       showToast("Đã cập nhật thành viên! Nhấn 'Lưu thao tác' để lưu lên Cloud.");
     });
 
+    window.toggleMemberLock = function(memberId) {
+      const mem = members.find(m => m.id === memberId);
+      if (!mem) return;
+      mem.status = mem.status === "locked" ? "active" : "locked";
+      markMemberDirty(mem.id, (mem.status === "locked" ? "Khóa" : "Mở khóa") + " thành viên: " + mem.fullName);
+      renderCmsTabContent();
+      showToast(
+        mem.status === "locked"
+          ? `Đã khóa tài khoản ${mem.fullName}! Nhấn 'Lưu thao tác' để lưu.`
+          : `Đã mở khóa tài khoản ${mem.fullName}! Nhấn 'Lưu thao tác' để lưu.`
+      );
+    };
+
+    window.confirmDeleteMember = function(memberId) {
+      const mem = members.find(m => m.id === memberId);
+      if (!mem) return;
+      openConfirm("Xóa thành viên", `Bạn có chắc muốn xóa tài khoản "${mem.fullName}" (${mem.email})?`, () => {
+        members = members.filter(m => m.id !== memberId);
+        markMemberDeleted(memberId, "Xóa thành viên: " + mem.fullName);
+        renderCmsTabContent();
+        showToast("Đã xóa thành viên! Nhấn 'Lưu thao tác' để lưu.");
+      });
+    };
+
     // ==================== 10.7 MEMBER DELIVERED ALBUMS MANAGEMENT (ADMIN) ====================
     window.openMemberDeliveredModal = function(memberId) {
       const mem = members.find(m => m.id === memberId);
@@ -6103,7 +6673,18 @@
             <!-- Google Drive & Bảo mật & Sao lưu -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">
-                <h4 class="text-xs font-semibold uppercase tracking-wider">Liên kết Gmail OTP, Drive &amp; Mật khẩu</h4>
+                <h4 class="text-xs font-semibold uppercase tracking-wider">Lưu trữ GitHub Pages, Gmail OTP &amp; Mật khẩu</h4>
+                <div class="p-3 rounded-xl bg-[var(--bg-card)] border ${db && currentUser || isGitHubSyncConfigured() ? "border-emerald-500/40" : "border-amber-500/40"} flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold truncate">💾 Lưu dữ liệu web (GitHub / Cloud)</p>
+                    <p class="text-[11px] ${db && currentUser || isGitHubSyncConfigured() ? "text-emerald-400" : "text-amber-300"}">
+                      ${db && currentUser ? "✓ Đang lưu realtime qua Firebase Cloud" : isGitHubSyncConfigured() ? `✓ Đang đẩy trực tiếp lên GitHub (${escapeHtml(githubSync.owner)}/${escapeHtml(githubSync.repo)})` : "⚠️ Chưa cấu hình — dữ liệu sẽ mất khi tải lại trang trên GitHub"}
+                    </p>
+                  </div>
+                  <button type="button" onclick="openCloudSetupModal()" class="px-3 py-1.5 rounded-lg accent-bg text-[#0D0D0F] text-xs font-semibold shrink-0">
+                    ☁️ Cài đặt lưu
+                  </button>
+                </div>
                 ${(() => {
                   const otpCfg = getOtpMailConfig();
                   const connected = isRealOtpMailConfigured(otpCfg);
@@ -6133,6 +6714,7 @@
               <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">
                 <h4 class="text-xs font-semibold uppercase tracking-wider">Sao lưu &amp; Khôi phục dữ liệu</h4>
                 <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="exportPortfolioDataJsonForGitHub()" class="px-3.5 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold">🐙 Tải portfolio-data.json (GitHub)</button>
                   <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium">⬇️ Xuất file JSON</button>
                   <label class="px-3.5 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium cursor-pointer">
                     ⬆️ Nhập file JSON
@@ -6284,7 +6866,7 @@
 
     function bootstrapApp() {
       renderAll();
-      initFirebase();
+      initStorageAndSync();
     }
 
     if (document.readyState === "loading") {
