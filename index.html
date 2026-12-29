@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html>Q
 <html lang="vi" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
@@ -147,6 +147,11 @@
           <button type="button" onclick="navigateHome('gallery')" class="hover:text-[#C8A97E] transition-colors">Bộ ảnh</button>
           <button type="button" onclick="navigateHome('about')" class="hover:text-[#C8A97E] transition-colors">Giới thiệu</button>
           <button type="button" onclick="navigateHome('contact')" class="hover:text-[#C8A97E] transition-colors">Liên hệ</button>
+          <button id="navMemberPhotosBtn" type="button" onclick="openMemberAlbumsView()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#C8A97E]/45 bg-[#C8A97E]/10 accent-text hover:bg-[#C8A97E] hover:text-[#0D0D0F] text-xs font-semibold transition-all whitespace-nowrap">
+            <span>📸</span>
+            <span>Bộ ảnh đã chụp</span>
+            <span id="navMemberPhotosCount" class="px-1.5 py-0.5 rounded-full bg-black/25 text-[10px] font-bold">0</span>
+          </button>
         </nav>
 
         <!-- Actions -->
@@ -181,10 +186,13 @@
 
           <!-- Logged-in Member Badge -->
           <div id="memberNavBadge" class="hidden items-center gap-1.5">
-            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[#C8A97E]/40 text-xs max-w-[140px] sm:max-w-[180px]">
+            <button type="button" onclick="openMemberAlbumsView()" title="Xem bộ ảnh đã chụp của bạn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[#C8A97E]/40 hover:border-[#C8A97E] text-xs max-w-[140px] sm:max-w-[180px] transition">
               <span id="memberNavInitial" class="w-5 h-5 rounded-full accent-bg text-[#0D0D0F] font-bold text-[10px] flex items-center justify-center shrink-0">U</span>
               <span id="memberNavName" class="truncate font-medium">Thành viên</span>
-            </span>
+            </button>
+            <button type="button" onclick="openMemberAlbumsView()" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#C8A97E]/15 border border-[#C8A97E]/45 accent-text text-[11px] font-semibold whitespace-nowrap">
+              <span>📸</span><span class="hidden sm:inline">Ảnh đã chụp</span>
+            </button>
             <button type="button" onclick="logoutMember()" class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-rose-500/40 text-rose-400 hover:bg-rose-500 hover:text-white text-xs transition whitespace-nowrap">
               Đăng xuất
             </button>
@@ -218,6 +226,10 @@
       <button type="button" onclick="navigateHome('gallery'); toggleMobileMenu(false)" class="block w-full text-left text-sm py-1 hover:text-[#C8A97E]">Bộ ảnh</button>
       <button type="button" onclick="navigateHome('about'); toggleMobileMenu(false)" class="block w-full text-left text-sm py-1 hover:text-[#C8A97E]">Giới thiệu</button>
       <button type="button" onclick="navigateHome('contact'); toggleMobileMenu(false)" class="block w-full text-left text-sm py-1 hover:text-[#C8A97E]">Liên hệ</button>
+      <button id="mobileMemberPhotosBtn" type="button" onclick="openMemberAlbumsView(); toggleMobileMenu(false)" class="hidden w-full items-center justify-between text-left text-sm py-2 px-3 rounded-xl bg-[#C8A97E]/15 border border-[#C8A97E]/40 accent-text font-semibold">
+        <span>📸 Bộ ảnh đã chụp</span>
+        <span id="mobileMemberPhotosCount" class="px-2 py-0.5 rounded-full bg-[#C8A97E] text-[#0D0D0F] text-[11px] font-bold">0</span>
+      </button>
       <div id="mobileAuthSection" class="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-2"></div>
     </div>
   </header>
@@ -303,8 +315,8 @@
       <!-- Login Form -->
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Email thành viên hoặc tài khoản Admin</label>
-          <input id="loginUser" type="text" required placeholder="Nhập email hoặc 'admin'..." class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+          <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Tên đăng nhập, Gmail hoặc SĐT</label>
+          <input id="loginUser" type="text" required placeholder="Nhập tên đăng nhập, Gmail hoặc SĐT..." class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -327,18 +339,24 @@
 
       <!-- Register Form -->
       <form id="registerForm" class="hidden space-y-3.5">
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Họ và tên *</label>
-          <input id="regFullName" type="text" required placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Họ và tên *</label>
+            <input id="regFullName" type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên đăng nhập *</label>
+            <input id="regUsername" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="VD: minhanh99" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Email *</label>
-            <input id="regEmail" type="email" required placeholder="ban@email.com" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Số điện thoại *</label>
+            <input id="regPhone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
           </div>
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Số điện thoại / Zalo</label>
-            <input id="regPhone" type="tel" placeholder="09xx xxx xxx" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Gmail *</label>
+            <input id="regEmail" type="email" required autocomplete="email" placeholder="tenban@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1001,18 +1019,24 @@
       </div>
       <form id="memberEditForm" class="space-y-4">
         <input type="hidden" id="memEditId" />
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Họ và tên *</label>
-          <input id="memEditName" type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Họ và tên *</label>
+            <input id="memEditName" type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên đăng nhập *</label>
+            <input id="memEditUsername" type="text" required minlength="3" maxlength="24" placeholder="minhanh99" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Email *</label>
-            <input id="memEditEmail" type="email" required placeholder="ban@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Số điện thoại *</label>
+            <input id="memEditPhone" type="tel" required placeholder="0912 345 678" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
           </div>
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Số điện thoại / Zalo</label>
-            <input id="memEditPhone" type="tel" placeholder="09xx xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Gmail *</label>
+            <input id="memEditEmail" type="email" required placeholder="tenban@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1040,139 +1064,105 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: GMAIL OTP SENDER CONFIGURATION (ADMIN) ==================== -->
-  <div id="otpMailSetupModal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xl flex flex-col overflow-hidden my-auto">
+  <!-- ==================== MODAL: MEMBER DELIVERED ALBUMS (ADMIN QUẢN LÝ BỘ ẢNH ĐÃ CHỤP CỦA THÀNH VIÊN) ==================== -->
+  <div id="memberDeliveredModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xl flex flex-col overflow-hidden my-auto">
       <!-- Header -->
       <div class="px-5 sm:px-7 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-[#C8A97E]/15 border border-[#C8A97E]/40 flex items-center justify-center text-lg">
-            📧
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-widest accent-text font-semibold">Cấu hình gửi OTP trực tiếp</p>
-            <h3 class="font-serif text-xl sm:text-2xl font-medium">Kết Nối Gmail Admin (anhpius.cr@gmail.com)</h3>
-          </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-widest accent-text font-semibold">Bàn giao sản phẩm cho thành viên</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-medium">Bộ Ảnh Đã Chụp · <span id="mdMemberSubtitle" class="accent-text"></span></h3>
         </div>
-        <button type="button" onclick="closeModal('otpMailSetupModal')" class="p-2 rounded-full hover:bg-white/10">✕</button>
+        <button type="button" onclick="closeModal('memberDeliveredModal')" class="p-2 rounded-full hover:bg-white/10">✕</button>
       </div>
 
       <!-- Body -->
       <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Gmail Admin gửi OTP</label>
-            <input id="otpSenderEmailInput" type="email" value="anhpius.cr@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên hiển thị người gửi</label>
-            <input id="otpSenderNameInput" type="text" value="Pius Nguyễn Studio" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs text-[var(--text-secondary)]">Các bộ ảnh thêm tại đây sẽ hiển thị ngay trong mục <strong>"Bộ ảnh đã chụp"</strong> khi thành viên đăng nhập.</p>
+          <button type="button" onclick="startEditMemberDeliveredAlbum()" class="px-4 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition shrink-0">
+            + Thêm bộ ảnh đã chụp
+          </button>
         </div>
 
-        <!-- Phương thức gửi -->
-        <div class="space-y-2">
-          <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)]">Phương thức kết nối Gmail của bạn</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="otpProvAppsScriptBtn" type="button" onclick="switchOtpProviderView('apps_script')" class="p-3.5 rounded-2xl border text-left transition">
-              <p class="text-xs font-semibold">⚡ Google Apps Script (Khuyên dùng)</p>
-              <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">Miễn phí 100%, gửi thẳng từ chính hộp thư anhpius.cr@gmail.com</p>
-            </button>
-            <button id="otpProvEmailJsBtn" type="button" onclick="switchOtpProviderView('emailjs')" class="p-3.5 rounded-2xl border text-left transition">
-              <p class="text-xs font-semibold">🔌 EmailJS (Liên kết Gmail OAuth)</p>
-              <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">Dùng tài khoản EmailJS đã liên kết với Gmail của bạn</p>
-            </button>
+        <!-- Danh sách bộ ảnh đã giao của thành viên -->
+        <div id="mdAlbumsList" class="space-y-2.5"></div>
+
+        <!-- Form thêm/sửa bộ ảnh đã chụp -->
+        <div id="mdFormWrap" class="hidden p-4 sm:p-5 rounded-2xl bg-[var(--bg-secondary)] border border-[#C8A97E]/45 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="mdFormHeading" class="font-serif text-xl font-medium">Thêm Bộ Ảnh Đã Chụp</h4>
+            <button type="button" onclick="cancelEditMemberDeliveredAlbum()" class="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Đóng form ✕</button>
           </div>
+          <form id="mdAlbumForm" class="space-y-4">
+            <input type="hidden" id="mdAlbumId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Tên bộ ảnh *</label>
+                <input id="mdTitle" type="text" required placeholder="VD: Nàng Thơ Chiều Thu — Thảo Cầm Viên" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Concept / Danh mục</label>
+                <input id="mdConcept" type="text" placeholder="VD: Chụp Đơn · Nàng thơ" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Ngày chụp (DD/MM/YYYY)</label>
+                <input id="mdShootDate" type="text" placeholder="VD: 28/12/2026" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Địa điểm chụp</label>
+                <input id="mdLocation" type="text" placeholder="VD: Quận 1, TP.HCM" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Link thư mục Google Drive (cho khách tải ảnh gốc, tùy chọn)</label>
+              <input id="mdDriveFolderUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-emerald-400 focus:outline-none text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Ghi chú từ Pius Nguyễn Studio</label>
+              <textarea id="mdNote" rows="2" placeholder="VD: Ảnh đã chỉnh màu hoàn thiện, bạn có thể xem trước hoặc tải file gốc qua Google Drive nhé!" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm"></textarea>
+            </div>
+
+            <!-- Danh sách ảnh xem trước -->
+            <div class="p-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold">Ảnh xem trước (<span id="mdPhotoCount">0</span> ảnh)</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="px-3 py-1.5 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold cursor-pointer hover:opacity-90">
+                    + Tải ảnh từ máy
+                    <input id="mdFilesInput" type="file" accept="image/*" multiple class="hidden" />
+                  </label>
+                  <button type="button" onclick="openDriveModalForMemberAlbum()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition">
+                    📁 + Từ Google Drive
+                  </button>
+                  <button type="button" onclick="toggleMdBulkUrlBox()" class="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs">
+                    + Dán URL
+                  </button>
+                </div>
+              </div>
+
+              <div id="mdBulkUrlBox" class="hidden space-y-2 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+                <textarea id="mdBulkUrlsTextarea" rows="3" placeholder="Dán link ảnh hoặc link chia sẻ Google Drive (mỗi dòng 1 link)..." class="w-full px-3 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs"></textarea>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleMdBulkUrlBox()" class="px-3 py-1 rounded-lg border border-[var(--border-subtle)] text-xs">Đóng</button>
+                  <button type="button" onclick="addBulkUrlsToMemberAlbum()" class="px-3.5 py-1 rounded-lg accent-bg text-[#0D0D0F] text-xs font-semibold">Thêm URL</button>
+                </div>
+              </div>
+
+              <div id="mdPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" onclick="cancelEditMemberDeliveredAlbum()" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs">Hủy</button>
+              <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold uppercase tracking-wider">Lưu Bộ Ảnh Này</button>
+            </div>
+          </form>
         </div>
-
-        <!-- PANEL 1: GOOGLE APPS SCRIPT -->
-        <div id="otpPanelAppsScript" class="space-y-4">
-          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed">
-            <p class="text-emerald-400 font-semibold">Hướng dẫn kết nối 1 lần duy nhất (30 giây):</p>
-            <ol class="list-decimal list-inside space-y-1">
-              <li>Đăng nhập Google bằng tài khoản <strong>anhpius.cr@gmail.com</strong> rồi mở <a href="https://script.new" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-medium">script.new ↗</a>.</li>
-              <li>Xóa code mặc định, bấm nút <strong>"📋 Sao chép mã Script"</strong> bên dưới và dán vào.</li>
-              <li>Nhấn <strong>Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment) → Ứng dụng web (Web app)</strong>.</li>
-              <li>Chọn Thực thi với tư cách: <strong>Tôi (anhpius.cr@gmail.com)</strong> &amp; Người có quyền truy cập: <strong>Bất kỳ ai (Anyone)</strong> → Nhấn <strong>Triển khai</strong> và cấp quyền Gmail.</li>
-              <li>Sao chép đường dẫn <strong>Web app URL</strong> (dạng <code class="text-emerald-300">https://script.google.com/macros/s/.../exec</code>) dán vào ô bên dưới.</li>
-            </ol>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="sm:col-span-2">
-              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Google Apps Script Web App URL *</label>
-              <input id="otpAppsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-emerald-400 focus:outline-none text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Mã khóa bảo mật</label>
-              <input id="otpAppsScriptSecretInput" type="text" oninput="refreshAppsScriptPreview()" value="pius_otp_2026" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-emerald-400 focus:outline-none text-xs font-mono" />
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Mã Google Apps Script sẵn sàng triển khai</span>
-              <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600 transition">
-                📋 Sao chép mã Script
-              </button>
-            </div>
-            <pre id="otpAppsScriptCodePreview" class="p-3.5 rounded-2xl bg-[#0B0B0E] border border-[var(--border-subtle)] text-[11px] font-mono text-emerald-300/90 overflow-x-auto max-h-48 whitespace-pre"></pre>
-          </div>
-        </div>
-
-        <!-- PANEL 2: EMAILJS -->
-        <div id="otpPanelEmailJs" class="hidden space-y-3.5">
-          <div class="p-3.5 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed">
-            Liên kết Gmail <strong>anhpius.cr@gmail.com</strong> trên <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer" class="accent-text underline">EmailJS.com ↗</a>, tạo Email Template có các biến: <code class="accent-text">{{to_email}}</code>, <code class="accent-text">{{to_name}}</code>, <code class="accent-text">{{otp_code}}</code>, <code class="accent-text">{{brand_name}}</code> rồi điền 3 thông số bên dưới.
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Service ID</label>
-              <input id="otpEmailJsServiceInput" type="text" placeholder="service_xxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Template ID</label>
-              <input id="otpEmailJsTemplateInput" type="text" placeholder="template_xxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1">Public Key</label>
-              <input id="otpEmailJsPublicKeyInput" type="text" placeholder="AbCdEfGhIjK..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-mono" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Gửi thử nghiệm -->
-        <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-xs font-semibold uppercase tracking-wider">Kiểm tra gửi OTP thực tế</h4>
-              <p class="text-[11px] text-[var(--text-secondary)]">Gửi thử 1 mã OTP tới Gmail bất kỳ để chắc chắn cấu hình hoạt động tốt.</p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="otpTestRecipientInput" type="email" placeholder="Nhập Gmail nhận thử (VD: anhpius.cr@gmail.com)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
-            <button id="otpTestSendBtn" type="button" onclick="sendTestOtpEmail()" class="px-4 py-2.5 rounded-xl border border-[#C8A97E] accent-text hover:bg-[#C8A97E] hover:text-[#0D0D0F] text-xs font-semibold transition shrink-0">
-              🚀 Gửi thử OTP ngay
-            </button>
-          </div>
-          <p id="otpTestResultMsg" class="hidden text-xs font-medium"></p>
-        </div>
-
-        <!-- Tùy chọn chế độ dự phòng -->
-        <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[var(--bg-secondary)]/60 border border-[var(--border-subtle)] cursor-pointer text-xs">
-          <input id="otpAllowDemoCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#C8A97E]" />
-          <span class="text-[var(--text-secondary)] leading-relaxed">
-            <strong class="text-[var(--text-primary)]">Cho phép chế độ thử nghiệm khi chưa kết nối Gmail</strong> — Chỉ nên bật khi bạn đang test giao diện. Khi đã dán link Google Apps Script/EmailJS, mã OTP luôn gửi thẳng vào Gmail khách và <strong class="text-[var(--text-primary)]">không bao giờ hiển thị trên màn hình</strong>.
-          </span>
-        </label>
       </div>
 
       <!-- Footer -->
-      <div class="px-5 sm:px-7 py-4 border-t border-[var(--border-subtle)] flex items-center justify-end gap-2 shrink-0 bg-[var(--bg-secondary)]/40">
-        <button type="button" onclick="closeModal('otpMailSetupModal')" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs">Đóng</button>
-        <button type="button" onclick="saveOtpMailConfig()" class="px-5 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition">
-          💾 Áp Dụng Cấu Hình Gmail OTP
-        </button>
+      <div class="px-5 sm:px-7 py-3.5 border-t border-[var(--border-subtle)] flex items-center justify-end bg-[var(--bg-secondary)]/40 shrink-0">
+        <button type="button" onclick="closeModal('memberDeliveredModal')" class="px-5 py-2 rounded-xl border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium">Đóng</button>
       </div>
     </div>
   </div>
@@ -1477,11 +1467,11 @@
     let editingAlbumPhotos = [];
     let selectedPhotoIndices = new Set();
     let editingCustomSectionImages = [];
+    let currentLightboxSource = "portfolio"; // 'portfolio' | 'member'
     let currentLightboxAlbumId = null;
     let currentLightboxPhotoIdx = 0;
-
-    // Firebase instances
-    let db = null;
+    let mdEditingMemberId = null;
+    let mdEditingPhotos = [];
     let auth = null;
     let currentUser = null;
     let fb = null;
@@ -1768,10 +1758,13 @@
             const latest = members.find(m => m.id === currentMember.id);
             if (!latest || latest.status === "locked") {
               currentMember = null;
-              updateAuthHeaderUI();
+              if (currentView === "member_albums") currentView = "home";
+              renderAll();
               showToast("Tài khoản của bạn đã bị tạm khóa hoặc xóa bởi Admin.", "error");
             } else {
               currentMember = latest;
+              updateAuthHeaderUI();
+              if (currentView === "member_albums") renderMemberAlbumsView();
             }
           }
 
@@ -2530,10 +2523,16 @@
       const memberBadge = document.getElementById("memberNavBadge");
       const adminCmsBtn = document.getElementById("adminCmsNavBtn");
       const mobileAuth = document.getElementById("mobileAuthSection");
+      const navMemberPhotosBtn = document.getElementById("navMemberPhotosBtn");
+      const navMemberPhotosCount = document.getElementById("navMemberPhotosCount");
+      const mobileMemberPhotosBtn = document.getElementById("mobileMemberPhotosBtn");
+      const mobileMemberPhotosCount = document.getElementById("mobileMemberPhotosCount");
 
       if (isAdmin) {
         if (guestBtns) guestBtns.classList.add("hidden");
         if (memberBadge) { memberBadge.classList.add("hidden"); memberBadge.classList.remove("flex"); }
+        if (navMemberPhotosBtn) { navMemberPhotosBtn.classList.add("hidden"); navMemberPhotosBtn.classList.remove("inline-flex"); }
+        if (mobileMemberPhotosBtn) { mobileMemberPhotosBtn.classList.add("hidden"); mobileMemberPhotosBtn.classList.remove("flex"); }
         if (adminCmsBtn) { adminCmsBtn.classList.remove("hidden"); adminCmsBtn.classList.add("inline-flex"); }
         if (mobileAuth) {
           mobileAuth.innerHTML = `
@@ -2542,8 +2541,25 @@
           `;
         }
       } else if (currentMember) {
+        const deliveredCount = Array.isArray(currentMember.deliveredAlbums) ? currentMember.deliveredAlbums.length : 0;
+        const isViewingMyAlbums = currentView === "member_albums";
         if (guestBtns) guestBtns.classList.add("hidden");
         if (adminCmsBtn) { adminCmsBtn.classList.add("hidden"); adminCmsBtn.classList.remove("inline-flex"); }
+        if (navMemberPhotosBtn) {
+          navMemberPhotosBtn.classList.remove("hidden");
+          navMemberPhotosBtn.classList.add("inline-flex");
+          navMemberPhotosBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-all whitespace-nowrap ${
+            isViewingMyAlbums
+              ? "accent-bg text-[#0D0D0F] border-transparent shadow"
+              : "border-[#C8A97E]/45 bg-[#C8A97E]/10 accent-text hover:bg-[#C8A97E] hover:text-[#0D0D0F]"
+          }`;
+        }
+        if (navMemberPhotosCount) navMemberPhotosCount.textContent = deliveredCount;
+        if (mobileMemberPhotosBtn) {
+          mobileMemberPhotosBtn.classList.remove("hidden");
+          mobileMemberPhotosBtn.classList.add("flex");
+        }
+        if (mobileMemberPhotosCount) mobileMemberPhotosCount.textContent = deliveredCount;
         if (memberBadge) {
           memberBadge.classList.remove("hidden");
           memberBadge.classList.add("flex");
@@ -2560,6 +2576,8 @@
       } else {
         if (guestBtns) guestBtns.classList.remove("hidden");
         if (memberBadge) { memberBadge.classList.add("hidden"); memberBadge.classList.remove("flex"); }
+        if (navMemberPhotosBtn) { navMemberPhotosBtn.classList.add("hidden"); navMemberPhotosBtn.classList.remove("inline-flex"); }
+        if (mobileMemberPhotosBtn) { mobileMemberPhotosBtn.classList.add("hidden"); mobileMemberPhotosBtn.classList.remove("flex"); }
         if (adminCmsBtn) { adminCmsBtn.classList.add("hidden"); adminCmsBtn.classList.remove("inline-flex"); }
         if (mobileAuth) {
           mobileAuth.innerHTML = `
@@ -2589,9 +2607,12 @@
       `;
 
       // Main View
-      if (currentView === "category" && activeCategoryId) {
+      if (currentView === "member_albums" && currentMember) {
+        renderMemberAlbumsView();
+      } else if (currentView === "category" && activeCategoryId) {
         renderCategoryView();
       } else {
+        if (currentView === "member_albums") currentView = "home";
         renderHomeView();
       }
 
@@ -2837,16 +2858,62 @@
               <div class="lg:col-span-7">
                 <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="p-6 sm:p-8 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" required value="${currentMember ? escapeHtml(currentMember.fullName || "") : ""}" placeholder="Họ và tên *" class="px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-sm" />
-                    <input type="text" required value="${currentMember ? escapeHtml(currentMember.phone || currentMember.email || "") : ""}" placeholder="SĐT / Zalo / Email *" class="px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-sm" />
+                    <input id="bookingName" name="name" type="text" required value="${currentMember ? escapeHtml(currentMember.fullName || "") : ""}" placeholder="Họ và tên *" class="px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
+                    <input id="bookingContact" name="contact" type="text" required value="${currentMember ? escapeHtml(currentMember.phone || currentMember.email || "") : ""}" placeholder="SĐT / Zalo / Email *" class="px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm" />
                   </div>
-                  <select class="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-sm">
-                    ${siteConfig.categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("")}
-                  </select>
-                  <textarea rows="3" placeholder="Chia sẻ ý tưởng, địa điểm & thời gian dự kiến..." class="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-sm"></textarea>
-                  <button type="submit" class="w-full py-3.5 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition">
-                    Gửi Yêu Cầu Đặt Lịch
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <select id="bookingConcept" name="concept" class="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm">
+                      ${siteConfig.categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("")}
+                    </select>
+                    <div id="bookingDateWrapper" class="relative">
+                      <div class="relative flex items-center">
+                        <input id="bookingDate" name="date" type="text" required inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ngày chụp (DD/MM/YYYY) *" onclick="openBookingCalendar()" oninput="handleBookingDateInput(this)" onblur="validateBookingDateInput(false)" class="w-full pl-4 pr-11 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm text-[var(--text-primary)] font-mono" />
+                        <button type="button" onclick="toggleBookingCalendar()" aria-label="Mở lịch chọn ngày tương lai" class="absolute right-2.5 p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[#C8A97E] transition">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                          </svg>
+                        </button>
+                      </div>
+                      <p id="bookingDateError" class="hidden text-[11px] text-rose-400 mt-1"></p>
+                      <!-- Popover Lịch Chọn Ngày Tương Lai (DD/MM/YYYY) -->
+                      <div id="bookingCalendarPopover" class="hidden absolute right-0 sm:left-0 top-full mt-2 z-30 w-full min-w-[280px] max-w-[320px] p-4 rounded-2xl bg-[var(--bg-card)] border border-[#C8A97E]/45 shadow-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                          <button id="bookingCalPrevBtn" type="button" onclick="changeBookingCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#C8A97E] flex items-center justify-center text-sm transition" title="Tháng trước">‹</button>
+                          <span id="bookingCalMonthLabel" class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]"></span>
+                          <button type="button" onclick="changeBookingCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#C8A97E] flex items-center justify-center text-sm transition" title="Tháng sau">›</button>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-[var(--text-secondary)] mb-1.5">
+                          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                        </div>
+                        <div id="bookingCalGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+                        <div class="mt-3 pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px]">
+                          <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="selectBookingQuickOffset(1)" class="px-2.5 py-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#C8A97E] text-[var(--text-primary)] transition">Ngày mai</button>
+                            <button type="button" onclick="selectBookingQuickOffset(7)" class="px-2.5 py-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#C8A97E] text-[var(--text-primary)] transition">+7 ngày</button>
+                          </div>
+                          <button type="button" onclick="closeBookingCalendar()" class="text-[var(--text-secondary)] hover:text-[#C8A97E] px-1.5 py-1">Đóng</button>
+                        </div>
+                        <p id="bookingCalMinHint" class="text-[10px] text-[var(--text-secondary)] mt-2 text-center"></p>
+                      </div>
+                    </div>
+                  </div>
+                  <textarea id="bookingMessage" name="message" rows="3" placeholder="Chia sẻ ý tưởng, địa điểm & thời gian dự kiến..." class="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-sm"></textarea>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[var(--text-secondary)]">
+                    <span>📧 Yêu cầu đặt lịch sẽ được gửi trực tiếp tới Gmail <strong class="accent-text">${escapeHtml(getOtpMailConfig().senderEmail || "anhpius.cr@gmail.com")}</strong></span>
+                  </div>
+                  <button id="bookingSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition disabled:opacity-60">
+                    Gửi Yêu Cầu Đặt Lịch Về Gmail
                   </button>
+                  <div id="bookingResultBox" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2.5 text-xs">
+                    <p id="bookingResultTitle" class="font-semibold text-emerald-400"></p>
+                    <p id="bookingResultDesc" class="text-[var(--text-secondary)] leading-relaxed"></p>
+                    <a id="bookingMailtoFallback" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bg-secondary)] border border-[#C8A97E]/50 accent-text hover:bg-[#C8A97E] hover:text-[#0D0D0F] font-semibold transition">
+                      <span>✉️</span><span>Mở Gmail gửi trực tiếp (kèm ảnh mẫu nếu có)</span>
+                    </a>
+                  </div>
                 </form>
               </div>
             </div>
@@ -2854,140 +2921,61 @@
         `
       };
 
-      main.innerHTML = order.filter(k => !hidden.has(k) && sectionRenderers[k]).map(k => sectionRenderers[k]()).join("");
-    }
-
-    function renderCategoryView() {
-      const cat = siteConfig.categories.find(c => c.id === activeCategoryId);
-      if (!cat) {
-        currentView = "home";
-        renderHomeView();
-        return;
-      }
-
-      const catAlbums = albums.filter(a => a.categoryId === cat.id);
-      const tags = ["Tất cả", ...(cat.subTags || [])];
-      const main = document.getElementById("appMain");
-
-      main.innerHTML = `
-        <section class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-[var(--border-subtle)]">
-          <div class="absolute inset-0 z-0">
-            ${cat.cover ? `<img src="${cat.cover}" onerror="handleDriveImgError(this, '${escapeJsAttr(cat.name)}')" alt="${escapeHtml(cat.name)}" class="w-full h-full object-cover opacity-30" />` : ""}
-            <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-primary)]/80 via-[var(--bg-primary)]/85 to-[var(--bg-primary)]"></div>
-          </div>
-
-          <div class="relative z-10 max-w-7xl mx-auto">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-              <button type="button" onclick="navigateHome('concepts')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 hover:border-[#C8A97E] text-xs font-medium transition">
-                <span>←</span><span>Quay lại Danh mục</span>
-              </button>
-              ${isAdmin ? `
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="openCategoryModal('${escapeJsAttr(cat.id)}')" class="px-4 py-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[#C8A97E] text-xs font-medium transition">
-                    ✏️ Sửa danh mục
-                  </button>
-                  <button type="button" onclick="openAlbumModal(null, '${escapeJsAttr(cat.id)}')" class="px-4 py-2 rounded-full accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition">
-                    + Thêm bộ ảnh vào "${escapeHtml(cat.name)}"
-                  </button>
-                </div>
-              ` : ""}
-            </div>
-
-            <span class="text-xs uppercase tracking-[0.25em] accent-text block mb-2">${escapeHtml(cat.subLabel || "Danh mục Concept")}</span>
-            <h1 class="font-serif text-4xl sm:text-6xl font-medium mb-4">${escapeHtml(cat.name)}</h1>
-            <p class="text-sm sm:text-base text-[var(--text-secondary)] font-light max-w-2xl leading-relaxed">${escapeHtml(cat.description || "")}</p>
-            <p class="text-xs accent-text mt-4 font-medium">Hiện có ${catAlbums.length} bộ ảnh khách hàng trong danh mục này</p>
-          </div>
-        </section>
-
-        <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-          <!-- Filter Bar -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div id="categorySubTagsBar" class="flex flex-wrap items-center gap-2">
-              ${tags.map(tag => `
-                <button type="button" onclick="setCategorySubTag('${escapeJsAttr(tag)}')" class="px-4 py-2 rounded-full text-xs font-medium transition ${activeSubTag === tag ? "accent-bg text-[#0D0D0F] font-semibold" : "bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#C8A97E]"}">
-                  ${escapeHtml(tag)}
-                </button>
-              `).join("")}
-            </div>
-            <div class="w-full md:w-72">
-              <input id="categorySearchInput" type="text" value="${escapeHtml(categorySearchQuery)}" oninput="setCategorySearch(this.value)" placeholder="Tìm tên khách hàng, tiêu đề, địa điểm..." class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
-            </div>
-          </div>
-
-          <!-- Albums Grid -->
-          <div id="categoryAlbumsWrap">${renderCategoryAlbumsHtml(cat)}</div>
-        </section>
-      `;
-    }
-
-    function renderCategoryAlbumsHtml(cat) {
-      const q = categorySearchQuery.trim().toLowerCase();
-      const filtered = albums.filter(a => {
-        if (a.categoryId !== cat.id) return false;
-        if (activeSubTag !== "Tất cả" && (a.subTag || "").toLowerCase() !== activeSubTag.toLowerCase()) return false;
-        if (q) {
-          return (
-            (a.title || "").toLowerCase().includes(q) ||
-            (a.client || "").toLowerCase().includes(q) ||
-            (a.location || "").toLowerCase().includes(q) ||
-            (a.subTag || "").toLowerCase().includes(q)
-          );
-        }
-        return true;
-      });
-      return renderAlbumsGrid(filtered);
+      main.innerHTML = order
+        .filter(key => !hidden.has(key) && typeof sectionRenderers[key] === "function")
+        .map(key => sectionRenderers[key]())
+        .join("");
     }
 
     function renderAlbumsGrid(list) {
       if (!list || list.length === 0) {
         return `
-          <div class="py-16 text-center rounded-3xl border border-dashed border-[var(--border-subtle)] text-[var(--text-secondary)] space-y-3">
-            <p class="text-sm">Chưa có bộ ảnh nào khớp tiêu chí hiển thị.</p>
-            ${isAdmin ? `<button type="button" onclick="openAlbumModal(null, ${activeCategoryId ? `'${escapeJsAttr(activeCategoryId)}'` : "null"})" class="px-5 py-2.5 rounded-full accent-bg text-[#0D0D0F] text-xs font-semibold">+ Thêm bộ ảnh mới</button>` : ""}
+          <div class="py-16 text-center rounded-3xl border border-dashed border-[var(--border-subtle)] text-sm text-[var(--text-secondary)]">
+            Không tìm thấy bộ ảnh nào phù hợp.
           </div>
         `;
       }
 
-      const layout = siteConfig.layout || {};
-      const cols = Number(layout.columns) || 3;
-      const isMasonry = layout.gridType === "masonry";
-      const aspect = layout.aspectRatio || "aspect-[3/4]";
+      const lay = siteConfig.layout || {};
+      const cols = Number(lay.columns) || 3;
+      const isMasonry = lay.gridType === "masonry";
+      const aspect = lay.aspectRatio || "aspect-[3/4]";
 
-      const wrapperClass = isMasonry
+      const containerClass = isMasonry
         ? `masonry-cols-${cols}`
-        : `grid grid-cols-1 sm:grid-cols-2 ${cols === 2 ? "lg:grid-cols-2" : cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-6`;
+        : cols === 2
+          ? "grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8"
+          : cols === 4
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8";
 
       return `
-        <div class="${wrapperClass}">
+        <div class="${containerClass}">
           ${list.map(alb => {
-            const cover = (alb.photos && alb.photos[0] && alb.photos[0].url) || "";
-            const photoCount = (alb.photos && alb.photos.length) || 0;
             const cat = siteConfig.categories.find(c => c.id === alb.categoryId);
+            const cover = (alb.photos && alb.photos[0] && alb.photos[0].url) || "";
+            const photoCount = (alb.photos || []).length;
             return `
               <article onclick="openLightbox('${escapeJsAttr(alb.id)}', 0)" class="${isMasonry ? "masonry-item" : ""} group relative rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-lg cursor-pointer transition hover:border-[#C8A97E]/60">
-                <div class="relative ${isMasonry ? "aspect-[4/5]" : aspect} overflow-hidden bg-[#141418]">
-                  <img src="${cover}" loading="lazy" onerror="handleDriveImgError(this, '${escapeJsAttr(alb.title)}')" alt="${escapeHtml(alb.title)}" class="w-full h-full object-cover img-zoom" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/90 via-transparent to-black/20"></div>
+                <div class="relative ${isMasonry ? "" : aspect} overflow-hidden bg-[#16161A]">
+                  <img src="${cover}" loading="lazy" onerror="handleDriveImgError(this, '${escapeJsAttr(alb.title)}')" alt="${escapeHtml(alb.title)}" class="w-full ${isMasonry ? "h-auto" : "h-full"} object-cover img-zoom" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/90 via-[#0D0D0F]/20 to-transparent"></div>
 
                   <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      ${alb.subTag ? `<span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] accent-text font-medium">${escapeHtml(alb.subTag)}</span>` : ""}
-                      <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] text-white/85">🖼️ ${photoCount} ảnh</span>
-                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] uppercase tracking-wider text-white/90">
+                      ${escapeHtml(alb.subTag || (cat ? cat.name : "Album"))} · ${photoCount} ảnh
+                    </span>
                     ${isAdmin ? `
                       <div class="flex items-center gap-1" onclick="event.stopPropagation()">
-                        <button type="button" onclick="openAlbumModal('${alb.id}')" title="Quản lý ảnh & sửa bộ ảnh" class="px-2 py-1 rounded-lg bg-black/80 text-white hover:bg-[#C8A97E] hover:text-[#0D0D0F] text-[11px] transition">📷</button>
-                        <button type="button" onclick="confirmDeleteAlbum('${alb.id}')" title="Xóa bộ ảnh" class="px-2 py-1 rounded-lg bg-rose-500/85 text-white hover:bg-rose-600 text-[11px] transition">🗑️</button>
+                        <button type="button" onclick="openAlbumModal('${escapeJsAttr(alb.id)}')" class="px-2 py-1 rounded-lg bg-[#C8A97E] text-[#0D0D0F] text-[10px] font-semibold hover:opacity-90" title="Quản lý ảnh & sửa">📷 Sửa</button>
+                        <button type="button" onclick="confirmDeleteAlbum('${escapeJsAttr(alb.id)}')" class="p-1 rounded-lg bg-rose-500/85 text-white text-[10px] hover:bg-rose-600" title="Xóa bộ ảnh">🗑️</button>
                       </div>
                     ` : ""}
                   </div>
 
                   <div class="absolute inset-x-0 bottom-0 p-5 text-[#F4F1EA]">
-                    <p class="text-[11px] uppercase tracking-wider accent-text truncate">
-                      ${escapeHtml(cat ? cat.name : "")}${alb.client ? " · " + escapeHtml(alb.client) : ""}
-                    </p>
-                    <h3 class="font-serif text-2xl font-medium mt-0.5 group-hover:text-[#C8A97E] transition-colors truncate">${escapeHtml(alb.title)}</h3>
+                    ${alb.client ? `<p class="text-[11px] uppercase tracking-widest accent-text mb-0.5">${escapeHtml(alb.client)}</p>` : ""}
+                    <h3 class="font-serif text-2xl font-medium leading-snug group-hover:text-[#C8A97E] transition-colors">${escapeHtml(alb.title)}</h3>
                     <p class="text-[11px] text-white/70 mt-1 truncate">${escapeHtml(alb.location || "")}</p>
                   </div>
                 </div>
@@ -2998,20 +2986,547 @@
       `;
     }
 
-    // ==================== 5. NAVIGATION & BOOKING FORM ====================
+    function renderCategoryAlbumsHtml(cat) {
+      const filtered = albums.filter(a => {
+        if (a.categoryId !== cat.id) return false;
+        if (activeSubTag && activeSubTag !== "Tất cả" && (a.subTag || "").toLowerCase() !== activeSubTag.toLowerCase()) {
+          return false;
+        }
+        if (categorySearchQuery && categorySearchQuery.trim()) {
+          const q = categorySearchQuery.trim().toLowerCase();
+          return (
+            (a.title || "").toLowerCase().includes(q) ||
+            (a.client || "").toLowerCase().includes(q) ||
+            (a.location || "").toLowerCase().includes(q) ||
+            (a.subTag || "").toLowerCase().includes(q) ||
+            (a.story || "").toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+      return renderAlbumsGrid(filtered);
+    }
+
+    function renderCategoryView() {
+      const cat = siteConfig.categories.find(c => c.id === activeCategoryId);
+      if (!cat) {
+        navigateHome();
+        return;
+      }
+
+      const main = document.getElementById("appMain");
+      const totalInCat = albums.filter(a => a.categoryId === cat.id).length;
+      const tags = ["Tất cả", ...(cat.subTags || [])];
+
+      main.innerHTML = `
+        <section class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-[var(--border-subtle)]">
+          <div class="absolute inset-0 z-0">
+            ${cat.cover ? `<img src="${cat.cover}" onerror="handleDriveImgError(this, '${escapeJsAttr(cat.name)}')" alt="${escapeHtml(cat.name)}" class="w-full h-full object-cover opacity-35" />` : ""}
+            <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-primary)]/80 via-[var(--bg-primary)]/85 to-[var(--bg-primary)]"></div>
+          </div>
+
+          <div class="relative z-10 max-w-7xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="navigateHome('concepts')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)]/90 border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium transition">
+                <span>←</span><span>Quay lại Danh mục</span>
+              </button>
+              ${isAdmin ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="openCategoryModal('${escapeJsAttr(cat.id)}')" class="px-3.5 py-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[#C8A97E] text-xs font-medium">✏️ Sửa danh mục</button>
+                  <button type="button" onclick="openAlbumModal(null, '${escapeJsAttr(cat.id)}')" class="px-4 py-2 rounded-full accent-bg text-[#0D0D0F] text-xs font-semibold">+ Thêm bộ ảnh vào ${escapeHtml(cat.name)}</button>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="max-w-3xl space-y-3">
+              <p class="text-xs uppercase tracking-[0.25em] accent-text">${escapeHtml(cat.subLabel || "Danh mục")} · ${totalInCat} bộ ảnh khách hàng</p>
+              <h1 class="font-serif text-4xl sm:text-6xl font-medium">${escapeHtml(cat.name)}</h1>
+              <p class="text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed">${escapeHtml(cat.description || "")}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              ${tags.map(tag => {
+                const isActive = activeSubTag === tag;
+                return `
+                  <button type="button" onclick="setCategorySubTag('${escapeJsAttr(tag)}')" class="px-4 py-2 rounded-full text-xs font-medium transition border ${
+                    isActive
+                      ? "accent-bg text-[#0D0D0F] border-transparent font-semibold"
+                      : "bg-[var(--bg-secondary)] border-[var(--border-subtle)] hover:border-[#C8A97E] text-[var(--text-secondary)]"
+                  }">
+                    ${escapeHtml(tag)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="relative w-full md:w-72">
+              <input type="text" value="${escapeHtml(categorySearchQuery)}" oninput="setCategorySearch(this.value)" placeholder="Tìm tên khách hàng, địa điểm..." class="w-full pl-4 pr-10 py-2.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-secondary)]">🔍</span>
+            </div>
+          </div>
+
+          <div id="categoryAlbumsWrap">
+            ${renderCategoryAlbumsHtml(cat)}
+          </div>
+        </section>
+      `;
+    }
+
     window.navigateHome = function(sectionId = null) {
-      const wasCategory = currentView !== "home";
       currentView = "home";
       activeCategoryId = null;
-      if (wasCategory) renderAll();
-
+      renderAll();
       if (sectionId) {
         setTimeout(() => {
           const el = document.getElementById(sectionId);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 40);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 60);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    window.openMemberAlbumsView = function() {
+      if (!currentMember) {
+        openAuthModal("login");
+        showToast("Vui lòng đăng nhập tài khoản thành viên để xem bộ ảnh đã chụp.");
+        return;
+      }
+      currentView = "member_albums";
+      activeCategoryId = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function renderMemberAlbumsView() {
+      if (!currentMember) {
+        navigateHome();
+        return;
+      }
+      const main = document.getElementById("appMain");
+      const list = Array.isArray(currentMember.deliveredAlbums) ? currentMember.deliveredAlbums : [];
+      const totalPhotos = list.reduce((sum, a) => sum + ((a.photos && a.photos.length) || 0), 0);
+
+      main.innerHTML = `
+        <section class="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+          <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="navigateHome()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium transition">
+                <span>←</span><span>Quay lại Trang chủ</span>
+              </button>
+              <button type="button" onclick="navigateHome('contact')" class="px-4 py-2 rounded-full accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition">
+                + Đặt lịch chụp bộ mới
+              </button>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div class="space-y-2.5 max-w-2xl">
+                <p class="text-xs uppercase tracking-[0.25em] accent-text">Không gian thành viên · ${escapeHtml(currentMember.username ? "@" + currentMember.username : currentMember.email)}</p>
+                <h1 class="font-serif text-4xl sm:text-5xl font-medium">Bộ Ảnh Đã Chụp Của ${escapeHtml(currentMember.fullName)}</h1>
+                <p class="text-sm text-[var(--text-secondary)] font-light leading-relaxed">
+                  Nơi lưu trữ các bộ ảnh bạn đã thực hiện cùng <strong>${escapeHtml(siteConfig.brandName)}</strong>. Bạn có thể xem lại từng khoảnh khắc hoặc mở thư mục Google Drive để tải ảnh gốc chất lượng cao.
+                </p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="px-5 py-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-center min-w-[115px]">
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">Bộ ảnh</p>
+                  <p class="font-serif text-3xl font-semibold accent-text mt-0.5">${list.length}</p>
+                </div>
+                <div class="px-5 py-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-center min-w-[115px]">
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">Tổng ảnh</p>
+                  <p class="font-serif text-3xl font-semibold mt-0.5">${totalPhotos}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          ${list.length === 0 ? `
+            <div class="py-16 px-6 text-center rounded-3xl bg-[var(--bg-secondary)]/60 border border-dashed border-[var(--border-subtle)] max-w-2xl mx-auto space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-[#C8A97E]/15 border border-[#C8A97E]/35 flex items-center justify-center text-3xl mx-auto">📸</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-medium">Chưa có bộ ảnh nào được bàn giao</h2>
+              <p class="text-sm text-[var(--text-secondary)] font-light leading-relaxed">
+                Sau khi bạn hoàn thành buổi chụp cùng Pius Nguyễn Studio, Admin sẽ tải bộ ảnh hoàn thiện và liên kết Google Drive trực tiếp vào mục này cho tài khoản của bạn.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button type="button" onclick="navigateHome('contact')" class="px-6 py-3 rounded-full accent-bg text-[#0D0D0F] text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+                  Đặt lịch chụp ngay
+                </button>
+                <button type="button" onclick="navigateHome('concepts')" class="px-6 py-3 rounded-full border border-[var(--border-subtle)] hover:border-[#C8A97E] text-xs font-medium uppercase tracking-wider transition">
+                  Xem các Concept mẫu
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              ${list.map(alb => {
+                const photos = alb.photos || [];
+                const cover = (photos[0] && photos[0].url) || "";
+                return `
+                  <article class="group rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#C8A97E]/65 shadow-xl flex flex-col transition">
+                    <div onclick="openMemberAlbumLightbox('${escapeJsAttr(alb.id)}', 0)" class="relative aspect-[4/3] bg-[#16161A] overflow-hidden cursor-pointer">
+                      ${cover
+                        ? `<img src="${cover}" loading="lazy" onerror="handleDriveImgError(this, '${escapeJsAttr(alb.title)}')" alt="${escapeHtml(alb.title)}" class="w-full h-full object-cover img-zoom" />`
+                        : `<div class="w-full h-full flex flex-col items-center justify-center text-xs text-[var(--text-secondary)] gap-2"><span class="text-3xl">📁</span><span>Bộ ảnh Google Drive</span></div>`
+                      }
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/85 via-transparent to-transparent"></div>
+                      <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] uppercase tracking-wider accent-text font-medium">
+                          ${escapeHtml(alb.concept || "Bộ ảnh đã chụp")}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] text-white/90">
+                          ${photos.length} ảnh
+                        </span>
+                      </div>
+                      <div class="absolute inset-x-0 bottom-0 p-4 text-[#F4F1EA]">
+                        <h3 class="font-serif text-2xl font-medium leading-snug group-hover:text-[#C8A97E] transition-colors">${escapeHtml(alb.title)}</h3>
+                        <p class="text-[11px] text-white/75 mt-0.5">
+                          ${alb.shootDate ? "📅 " + escapeHtml(alb.shootDate) : ""}${alb.shootDate && alb.location ? " · " : ""}${alb.location ? "📍 " + escapeHtml(alb.location) : ""}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                      ${alb.note ? `<p class="text-xs text-[var(--text-secondary)] font-light leading-relaxed">${escapeHtml(alb.note)}</p>` : `<p class="text-xs text-[var(--text-secondary)]/70 italic">Nhấn vào ảnh để xem toàn màn hình.</p>`}
+                      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
+                        ${photos.length > 0 ? `
+                          <button type="button" onclick="openMemberAlbumLightbox('${escapeJsAttr(alb.id)}', 0)" class="flex-1 px-3.5 py-2 rounded-xl accent-bg text-[#0D0D0F] text-xs font-semibold hover:opacity-90 transition">
+                            🖼️ Xem bộ ảnh
+                          </button>
+                        ` : ""}
+                        ${alb.driveFolderUrl ? `
+                          <a href="${escapeHtml(alb.driveFolderUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition">
+                            📁 Tải Google Drive ↗
+                          </a>
+                        ` : ""}
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function formatDateDDMMYYYY(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = dateObj.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function parseDateDDMMYYYY(str) {
+      const m = String(str || "").trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return null;
+      const dd = Number(m[1]);
+      const mm = Number(m[2]);
+      const yyyy = Number(m[3]);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || yyyy < 2000 || yyyy > 2100) return null;
+      const d = new Date(yyyy, mm - 1, dd);
+      if (d.getFullYear() !== yyyy || d.getMonth() !== mm - 1 || d.getDate() !== dd) return null;
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function clearBookingDateError() {
+      const errEl = document.getElementById("bookingDateError");
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function showBookingDateError(msg) {
+      const errEl = document.getElementById("bookingDateError");
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    window.validateBookingDateInput = function(requireValue = true) {
+      const inputEl = document.getElementById("bookingDate");
+      if (!inputEl) return false;
+      const raw = inputEl.value.trim();
+      const minDate = getMinBookingDate();
+
+      if (!raw) {
+        if (requireValue) {
+          showBookingDateError(`Vui lòng chọn ngày hẹn (DD/MM/YYYY) từ ${formatDateDDMMYYYY(minDate)} trở đi.`);
+          return false;
+        }
+        clearBookingDateError();
+        return true;
+      }
+
+      const parsed = parseDateDDMMYYYY(raw);
+      if (!parsed) {
+        showBookingDateError("Định dạng ngày không hợp lệ. Vui lòng nhập theo dạng DD/MM/YYYY.");
+        return false;
+      }
+      if (parsed < minDate) {
+        showBookingDateError(`Chỉ nhận đặt lịch cho tương lai (từ ${formatDateDDMMYYYY(minDate)} trở đi).`);
+        return false;
+      }
+      clearBookingDateError();
+      return true;
+    };
+
+    window.handleBookingDateInput = function(inputEl) {
+      const digits = inputEl.value.replace(/\D/g, "").slice(0, 8);
+      let formatted = digits;
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+      inputEl.value = formatted;
+
+      if (formatted.length === 10) {
+        const parsed = parseDateDDMMYYYY(formatted);
+        const minDate = getMinBookingDate();
+        if (parsed && parsed >= minDate) {
+          bookingCalYear = parsed.getFullYear();
+          bookingCalMonth = parsed.getMonth();
+          clearBookingDateError();
+          const pop = document.getElementById("bookingCalendarPopover");
+          if (pop && !pop.classList.contains("hidden")) renderBookingCalendar();
+        } else {
+          validateBookingDateInput(false);
+        }
+      } else {
+        clearBookingDateError();
+      }
+    };
+
+    function renderBookingCalendar() {
+      const grid = document.getElementById("bookingCalGrid");
+      const label = document.getElementById("bookingCalMonthLabel");
+      const prevBtn = document.getElementById("bookingCalPrevBtn");
+      const minHint = document.getElementById("bookingCalMinHint");
+      const inputEl = document.getElementById("bookingDate");
+      if (!grid || !label) return;
+
+      const minDate = getMinBookingDate();
+      const minYear = minDate.getFullYear();
+      const minMonth = minDate.getMonth();
+
+      if (
+        bookingCalYear === null ||
+        bookingCalMonth === null ||
+        bookingCalYear < minYear ||
+        (bookingCalYear === minYear && bookingCalMonth < minMonth)
+      ) {
+        bookingCalYear = minYear;
+        bookingCalMonth = minMonth;
+      }
+
+      const isMinMonth = bookingCalYear === minYear && bookingCalMonth === minMonth;
+      if (prevBtn) {
+        prevBtn.disabled = isMinMonth;
+        prevBtn.classList.toggle("invisible", isMinMonth);
+      }
+
+      label.textContent = `Tháng ${bookingCalMonth + 1} / ${bookingCalYear}`;
+      if (minHint) {
+        minHint.textContent = `Chỉ hiển thị ngày tương lai từ ${formatDateDDMMYYYY(minDate)}`;
+      }
+
+      const selectedDate = inputEl ? parseDateDDMMYYYY(inputEl.value) : null;
+      const firstDayOffset = (new Date(bookingCalYear, bookingCalMonth, 1).getDay() + 6) % 7; // T2 = 0 .. CN = 6
+      const daysInMonth = new Date(bookingCalYear, bookingCalMonth + 1, 0).getDate();
+
+      // Gom từng tuần và ẩn hoàn toàn những tuần/ngày đã qua
+      const cells = [];
+      for (let i = 0; i < firstDayOffset; i++) cells.push(null);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(bookingCalYear, bookingCalMonth, day);
+        d.setHours(0, 0, 0, 0);
+        cells.push(d >= minDate ? d : null); // Ngày đã qua không hiển thị
+      }
+      while (cells.length % 7 !== 0) cells.push(null);
+
+      const visibleCells = [];
+      for (let w = 0; w < cells.length; w += 7) {
+        const week = cells.slice(w, w + 7);
+        if (week.some(cell => cell !== null)) {
+          visibleCells.push(...week);
+        }
+      }
+
+      grid.innerHTML = visibleCells.map(cellDate => {
+        if (!cellDate) return `<div class="h-8"></div>`;
+        const formatted = formatDateDDMMYYYY(cellDate);
+        const isSelected = selectedDate && selectedDate.getTime() === cellDate.getTime();
+        return `
+          <button type="button" onclick="selectBookingDate('${formatted}')" class="h-8 rounded-lg text-xs font-medium transition flex items-center justify-center ${
+            isSelected
+              ? "accent-bg text-[#0D0D0F] font-bold shadow"
+              : "hover:bg-[#C8A97E]/20 hover:text-[#C8A97E] text-[var(--text-primary)]"
+          }">
+            ${cellDate.getDate()}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.openBookingCalendar = function() {
+      const pop = document.getElementById("bookingCalendarPopover");
+      const inputEl = document.getElementById("bookingDate");
+      if (!pop) return;
+      const minDate = getMinBookingDate();
+      const currentVal = inputEl ? parseDateDDMMYYYY(inputEl.value) : null;
+      if (currentVal && currentVal >= minDate) {
+        bookingCalYear = currentVal.getFullYear();
+        bookingCalMonth = currentVal.getMonth();
+      } else {
+        bookingCalYear = minDate.getFullYear();
+        bookingCalMonth = minDate.getMonth();
+      }
+      renderBookingCalendar();
+      pop.classList.remove("hidden");
+    };
+
+    window.closeBookingCalendar = function() {
+      const pop = document.getElementById("bookingCalendarPopover");
+      if (pop) pop.classList.add("hidden");
+    };
+
+    window.toggleBookingCalendar = function() {
+      const pop = document.getElementById("bookingCalendarPopover");
+      if (!pop) return;
+      if (pop.classList.contains("hidden")) openBookingCalendar();
+      else closeBookingCalendar();
+    };
+
+    window.changeBookingCalendarMonth = function(delta) {
+      const minDate = getMinBookingDate();
+      const next = new Date(bookingCalYear, bookingCalMonth + delta, 1);
+      const minMonthStart = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+      if (next < minMonthStart) return;
+      bookingCalYear = next.getFullYear();
+      bookingCalMonth = next.getMonth();
+      renderBookingCalendar();
+    };
+
+    window.selectBookingDate = function(ddmmyyyy) {
+      const inputEl = document.getElementById("bookingDate");
+      if (inputEl) inputEl.value = ddmmyyyy;
+      clearBookingDateError();
+      closeBookingCalendar();
+    };
+
+    window.selectBookingQuickOffset = function(daysFromToday) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + Math.max(1, daysFromToday));
+      selectBookingDate(formatDateDDMMYYYY(d));
+    };
+
+    window.handleBookingSubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById("bookingSubmitBtn");
+      const resultBox = document.getElementById("bookingResultBox");
+      const resultTitle = document.getElementById("bookingResultTitle");
+      const resultDesc = document.getElementById("bookingResultDesc");
+      const mailtoLink = document.getElementById("bookingMailtoFallback");
+
+      if (!validateBookingDateInput(true)) {
+        const dateEl = document.getElementById("bookingDate");
+        if (dateEl) dateEl.focus();
+        openBookingCalendar();
+        showToast("Vui lòng chọn ngày hẹn trong tương lai theo định dạng DD/MM/YYYY!", "error");
+        return;
+      }
+
+      const name = (document.getElementById("bookingName").value || "").trim();
+      const contact = (document.getElementById("bookingContact").value || "").trim();
+      const concept = (document.getElementById("bookingConcept").value || "").trim();
+      const date = (document.getElementById("bookingDate").value || "").trim();
+      const message = (document.getElementById("bookingMessage").value || "").trim() || "Không có ghi chú thêm";
+
+      const otpCfg = getOtpMailConfig();
+      const adminEmail = otpCfg.senderEmail || "anhpius.cr@gmail.com";
+      const brandName = otpCfg.senderName || siteConfig.brandName || "Pius Nguyễn Studio";
+
+      const mailSubject = `[${brandName}] Đơn đặt lịch mới: ${name} — ${concept}`;
+      const mailBodyText = [
+        `ĐƠN ĐẶT LỊCH CHỤP ẢNH MỚI — ${brandName}`,
+        `----------------------------------------`,
+        `Họ và tên: ${name}`,
+        `SĐT / Zalo / Email: ${contact}`,
+        `Danh mục Concept: ${concept}`,
+        `Ngày chụp dự kiến: ${date}`,
+        `Ý tưởng / Ghi chú: ${message}`,
+        `Thời gian gửi: ${new Date().toLocaleString("vi-VN")}`
+      ].join("\n");
+
+      if (mailtoLink) {
+        mailtoLink.href = `mailto:${encodeURIComponent(adminEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBodyText)}`;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Đang gửi yêu cầu về Gmail Admin...";
+      }
+
+      let sentSuccess = false;
+      try {
+        // Ưu tiên 1: Gửi qua FormSubmit.co trực tiếp về Gmail Admin (không cần cài đặt thêm)
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: mailSubject,
+            _template: "table",
+            "Họ và tên": name,
+            "SĐT / Zalo / Email": contact,
+            "Concept chụp": concept,
+            "Ngày chụp dự kiến": date,
+            "Ý tưởng & Ghi chú": message,
+            "Nguồn gửi": "Portfolio Pius Nguyễn"
+          })
+        });
+        if (res.ok) {
+          sentSuccess = true;
+        }
+      } catch (err) {
+        console.warn("FormSubmit booking error:", err);
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi Yêu Cầu Đặt Lịch Về Gmail";
+      }
+
+      if (resultBox) resultBox.classList.remove("hidden");
+
+      if (sentSuccess) {
+        if (resultTitle) resultTitle.textContent = `✓ Đã gửi đơn đặt lịch về ${adminEmail}!`;
+        if (resultDesc) {
+          resultDesc.innerHTML = `Cảm ơn <strong>${escapeHtml(name)}</strong>! Pius Nguyễn sẽ kiểm tra lịch ngày <strong>${escapeHtml(date)}</strong> và phản hồi qua <strong>${escapeHtml(contact)}</strong> trong vòng 24 giờ. Nếu muốn gửi thêm ảnh mẫu tham khảo, bạn có thể nhấn nút bên dưới.`;
+        }
+        showToast(`✓ Đã gửi đơn đặt lịch về Gmail ${adminEmail}!`);
+        form.reset();
+        clearBookingDateError();
+        closeBookingCalendar();
+      } else {
+        if (resultTitle) resultTitle.textContent = `⚠️ Chưa gửi tự động được — hãy nhấn nút Mở Gmail bên dưới`;
+        if (resultDesc) {
+          resultDesc.innerHTML = `Thông tin của bạn đã được soạn sẵn. Vui lòng nhấn <strong>"Mở Gmail gửi trực tiếp"</strong> để gửi thẳng đến <strong>${escapeHtml(adminEmail)}</strong>.`;
+        }
+        showToast("Không gửi tự động được, vui lòng nhấn nút Mở Gmail bên dưới.", "error");
       }
     };
 
@@ -3036,12 +3551,6 @@
       if (cat && wrap) {
         wrap.innerHTML = renderCategoryAlbumsHtml(cat);
       }
-    };
-
-    window.handleBookingSubmit = function(e) {
-      e.preventDefault();
-      showToast("✓ Đã gửi yêu cầu đặt lịch! Pius Nguyễn sẽ phản hồi trong vòng 24 giờ.");
-      e.target.reset();
     };
 
     // ==================== 6. ADMIN & MEMBER AUTH + INLINE EDITING ====================
@@ -3626,71 +4135,104 @@
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const user = document.getElementById("loginUser").value.trim();
+      const user = (document.getElementById("loginUser").value || "").trim();
       const pass = document.getElementById("loginPass").value;
       const errEl = document.getElementById("loginError");
       errEl.classList.add("hidden");
 
       // 1. Kiểm tra tài khoản Admin
-      if (user.toLowerCase() === "admin" && pass === siteConfig.adminPassword) {
+      if (user.toLowerCase() === "admin" && pass === (siteConfig.adminPassword || "pius2026")) {
         isAdmin = true;
         currentMember = null;
-        inlineEditEnabled = true;
+        closeModal("loginModal");
+        document.getElementById("adminBar").classList.remove("hidden");
         savedConfigSnapshot = deepClone(siteConfig);
         savedAlbumsSnapshot = deepClone(albums);
         savedMembersSnapshot = deepClone(members);
-        closeModal("loginModal");
-        document.getElementById("adminBar").classList.remove("hidden");
         renderAll();
-        showToast("Đã đăng nhập quyền Admin!");
+        showToast("Đăng nhập Admin thành công!");
         return;
       }
 
-      // 2. Kiểm tra tài khoản Thành viên đã đăng ký
-      const emailLower = user.toLowerCase();
-      const member = members.find(m => (m.email || "").toLowerCase() === emailLower);
+      // 2. Kiểm tra tài khoản Thành viên đã đăng ký (hỗ trợ Gmail, Số điện thoại hoặc tên đăng nhập cũ)
+      const identLower = user.toLowerCase();
+      const identDigits = user.replace(/[\s.\-()]/g, "");
+      const member = members.find(m => {
+        const emailMatch = (m.email || "").toLowerCase() === identLower;
+        const phoneMatch = identDigits.length >= 9 && (m.phone || "").replace(/[\s.\-()]/g, "") === identDigits;
+        const userMatch = m.username && m.username.toLowerCase() === identLower;
+        return emailMatch || phoneMatch || userMatch;
+      });
       if (member) {
+        if (member.status === "locked") {
+          errEl.textContent = "Tài khoản của bạn đang bị tạm khóa. Vui lòng liên hệ Pius Nguyễn Studio.";
+          errEl.classList.remove("hidden");
+          return;
+        }
         const passHash = await hashPassword(pass);
-        if (member.passwordHash === passHash) {
-          if (member.status === "locked") {
-            errEl.textContent = "Tài khoản thành viên của bạn đã bị Admin tạm khóa.";
-            errEl.classList.remove("hidden");
-            return;
-          }
+        if (passHash === member.passwordHash) {
           currentMember = member;
           isAdmin = false;
           member.lastLoginAt = Date.now();
-          saveMemberToCloud(member);
+          await saveMemberToCloud(member);
+          savedMembersSnapshot = deepClone(members);
           closeModal("loginModal");
-          document.getElementById("adminBar").classList.add("hidden");
           renderAll();
-          showToast(`Chào mừng ${member.fullName} quay trở lại!`);
+          showToast(`Chào mừng ${member.fullName || member.username || member.email} quay lại!`);
           return;
         }
       }
-
-      errEl.textContent = "Sai email/tài khoản hoặc mật khẩu!";
+      errEl.textContent = "Sai tên đăng nhập, Gmail/SĐT hoặc mật khẩu!";
       errEl.classList.remove("hidden");
     });
 
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fullName = document.getElementById("regFullName").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const username = document.getElementById("regUsername").value.trim().toLowerCase();
       const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
       const password = document.getElementById("regPassword").value;
       const confirmPass = document.getElementById("regConfirmPassword").value;
       const errEl = document.getElementById("regError");
       const submitBtn = document.getElementById("regSubmitBtn");
       errEl.classList.add("hidden");
 
+      const phoneDigits = phone.replace(/[\s.\-()]/g, "");
+      const reservedUsernames = ["admin", "administrator", "root", "superadmin", "piusadmin"];
+
       if (!fullName || fullName.length < 2) {
         errEl.textContent = "Vui lòng nhập họ và tên hợp lệ.";
         errEl.classList.remove("hidden");
         return;
       }
+      if (!/^[a-z0-9._]{3,24}$/.test(username)) {
+        errEl.textContent = "Tên đăng nhập từ 3–24 ký tự viết liền không dấu (chỉ gồm chữ, số, dấu chấm hoặc gạch dưới).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (reservedUsernames.includes(username)) {
+        errEl.textContent = "Tên đăng nhập này được dành riêng cho hệ thống quản trị.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (members.some(m => (m.username || "").toLowerCase() === username)) {
+        errEl.textContent = "Tên đăng nhập này đã có người sử dụng! Vui lòng chọn tên khác.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!/^(\+?84|0)\d{8,10}$/.test(phoneDigits)) {
+        errEl.textContent = "Số điện thoại không hợp lệ (VD: 0912345678).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        errEl.textContent = "Vui lòng nhập địa chỉ Gmail hợp lệ (kết thúc bằng @gmail.com).";
+        errEl.classList.remove("hidden");
+        return;
+      }
       if (email === "admin" || email.startsWith("admin@")) {
-        errEl.textContent = "Email này được dành riêng cho hệ thống quản trị.";
+        errEl.textContent = "Gmail này được dành riêng cho hệ thống quản trị.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -3700,12 +4242,17 @@
         return;
       }
       if (password !== confirmPass) {
-        errEl.textContent = "Mật khẩu xác nhận không khớp.";
+        errEl.textContent = "Mật khẩu nhập lại không khớp.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (members.some(m => (m.phone || "").replace(/[\s.\-()]/g, "") === phoneDigits)) {
+        errEl.textContent = "Số điện thoại này đã được đăng ký! Vui lòng chuyển sang tab Đăng nhập.";
         errEl.classList.remove("hidden");
         return;
       }
       if (members.some(m => (m.email || "").toLowerCase() === email)) {
-        errEl.textContent = "Email này đã được đăng ký! Vui lòng chuyển sang tab Đăng nhập.";
+        errEl.textContent = "Gmail này đã được đăng ký! Vui lòng chuyển sang tab Đăng nhập.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -3717,12 +4264,14 @@
       const newMember = {
         id: "mem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         fullName,
-        email,
+        username,
         phone,
+        email,
         passwordHash,
         role: "member",
         status: "active",
         note: "",
+        deliveredAlbums: [],
         createdAt: Date.now(),
         lastLoginAt: Date.now()
       };
@@ -3750,6 +4299,7 @@
 
     window.logoutMember = function() {
       currentMember = null;
+      if (currentView === "member_albums") currentView = "home";
       renderAll();
       showToast("Đã đăng xuất tài khoản thành viên.");
     };
@@ -4186,9 +4736,18 @@
     };
 
     // ==================== 10. LIGHTBOX + ADMIN PHOTO CONTROLS ====================
+    function getActiveLightboxAlbum() {
+      if (currentLightboxSource === "member") {
+        const list = (currentMember && Array.isArray(currentMember.deliveredAlbums)) ? currentMember.deliveredAlbums : [];
+        return list.find(a => a.id === currentLightboxAlbumId) || null;
+      }
+      return albums.find(a => a.id === currentLightboxAlbumId) || null;
+    }
+
     window.openLightbox = function(albumId, photoIdx = 0) {
       const alb = albums.find(a => a.id === albumId);
       if (!alb || !alb.photos || alb.photos.length === 0) return;
+      currentLightboxSource = "portfolio";
       currentLightboxAlbumId = albumId;
       currentLightboxPhotoIdx = Math.min(photoIdx, alb.photos.length - 1);
       document.getElementById("lbAdminBar").classList.toggle("hidden", !isAdmin);
@@ -4197,17 +4756,48 @@
       document.body.style.overflow = "hidden";
     };
 
+    window.openMemberAlbumLightbox = function(albumId, photoIdx = 0) {
+      const list = (currentMember && Array.isArray(currentMember.deliveredAlbums)) ? currentMember.deliveredAlbums : [];
+      const alb = list.find(a => a.id === albumId);
+      if (!alb) return;
+      if (!alb.photos || alb.photos.length === 0) {
+        if (alb.driveFolderUrl) {
+          window.open(alb.driveFolderUrl, "_blank", "noopener,noreferrer");
+        } else {
+          showToast("Bộ ảnh này chưa có ảnh xem trước.", "error");
+        }
+        return;
+      }
+      currentLightboxSource = "member";
+      currentLightboxAlbumId = albumId;
+      currentLightboxPhotoIdx = Math.min(photoIdx, alb.photos.length - 1);
+      document.getElementById("lbAdminBar").classList.add("hidden");
+      updateLightboxUI();
+      document.getElementById("lightboxModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    };
+
     function updateLightboxUI() {
-      const alb = albums.find(a => a.id === currentLightboxAlbumId);
-      if (!alb || alb.photos.length === 0) {
+      const alb = getActiveLightboxAlbum();
+      if (!alb || !alb.photos || alb.photos.length === 0) {
         closeLightbox();
         return;
       }
       if (currentLightboxPhotoIdx >= alb.photos.length) currentLightboxPhotoIdx = alb.photos.length - 1;
-      const cat = siteConfig.categories.find(c => c.id === alb.categoryId);
       const photo = alb.photos[currentLightboxPhotoIdx];
 
-      document.getElementById("lbCategory").textContent = `${cat ? cat.name : ""} · ${alb.client ? alb.client + " · " : ""}${alb.location || ""}`;
+      if (currentLightboxSource === "member") {
+        const metaParts = [alb.concept || "Bộ ảnh đã chụp", alb.shootDate, alb.location].filter(Boolean);
+        document.getElementById("lbCategory").textContent = metaParts.join(" · ");
+        document.getElementById("lbStory").textContent = alb.note || "";
+        document.getElementById("lbExif").textContent = alb.shootDate ? `Ngày chụp: ${alb.shootDate}` : "Pius Nguyễn Studio";
+      } else {
+        const cat = siteConfig.categories.find(c => c.id === alb.categoryId);
+        document.getElementById("lbCategory").textContent = `${cat ? cat.name : ""} · ${alb.client ? alb.client + " · " : ""}${alb.location || ""}`;
+        document.getElementById("lbStory").textContent = alb.story || "";
+        document.getElementById("lbExif").textContent = alb.exif || "Nikon Z8";
+      }
+
       document.getElementById("lbTitle").textContent = alb.title;
       const lbImg = document.getElementById("lbImage");
       delete lbImg.dataset.driveRetry;
@@ -4215,8 +4805,6 @@
       lbImg.onerror = () => handleDriveImgError(lbImg, alb.title);
       lbImg.src = photo.url;
       document.getElementById("lbCaption").textContent = photo.caption || "";
-      document.getElementById("lbStory").textContent = alb.story || "";
-      document.getElementById("lbExif").textContent = alb.exif || "Nikon Z8";
       document.getElementById("lbCounter").textContent = `${currentLightboxPhotoIdx + 1} / ${alb.photos.length}`;
 
       document.getElementById("lbThumbnails").innerHTML = alb.photos.map((p, idx) => `
@@ -4231,20 +4819,28 @@
       updateLightboxUI();
     };
     window.nextLightboxPhoto = function() {
-      const alb = albums.find(a => a.id === currentLightboxAlbumId);
-      if (!alb) return;
+      const alb = getActiveLightboxAlbum();
+      if (!alb || !alb.photos.length) return;
       currentLightboxPhotoIdx = (currentLightboxPhotoIdx + 1) % alb.photos.length;
       updateLightboxUI();
     };
     window.prevLightboxPhoto = function() {
-      const alb = albums.find(a => a.id === currentLightboxAlbumId);
-      if (!alb) return;
+      const alb = getActiveLightboxAlbum();
+      if (!alb || !alb.photos.length) return;
       currentLightboxPhotoIdx = (currentLightboxPhotoIdx - 1 + alb.photos.length) % alb.photos.length;
       updateLightboxUI();
     };
     window.switchLightboxAlbum = function(dir) {
-      const alb = albums.find(a => a.id === currentLightboxAlbumId);
+      const alb = getActiveLightboxAlbum();
       if (!alb) return;
+      if (currentLightboxSource === "member") {
+        const list = ((currentMember && currentMember.deliveredAlbums) || []).filter(a => a.photos && a.photos.length > 0);
+        if (list.length <= 1) return;
+        const idx = list.findIndex(a => a.id === alb.id);
+        const next = list[(idx + dir + list.length) % list.length];
+        if (next) openMemberAlbumLightbox(next.id, 0);
+        return;
+      }
       const sameCat = albums.filter(a => a.categoryId === alb.categoryId);
       const idx = sameCat.findIndex(a => a.id === alb.id);
       const next = sameCat[(idx + dir + sameCat.length) % sameCat.length];
@@ -4775,8 +5371,9 @@
       document.getElementById("memberEditHeading").textContent = mem ? "Chỉnh Sửa Thành Viên" : "Thêm Thành Viên Mới";
       document.getElementById("memEditId").value = mem ? mem.id : "";
       document.getElementById("memEditName").value = mem ? (mem.fullName || "") : "";
-      document.getElementById("memEditEmail").value = mem ? (mem.email || "") : "";
+      document.getElementById("memEditUsername").value = mem ? (mem.username || "") : "";
       document.getElementById("memEditPhone").value = mem ? (mem.phone || "") : "";
+      document.getElementById("memEditEmail").value = mem ? (mem.email || "") : "";
       document.getElementById("memEditStatus").value = mem ? (mem.status || "active") : "active";
       document.getElementById("memEditNote").value = mem ? (mem.note || "") : "";
       document.getElementById("memEditPass").value = "";
@@ -4789,12 +5386,36 @@
       e.preventDefault();
       const existingId = document.getElementById("memEditId").value;
       const fullName = document.getElementById("memEditName").value.trim();
-      const email = document.getElementById("memEditEmail").value.trim().toLowerCase();
+      const username = document.getElementById("memEditUsername").value.trim().toLowerCase();
       const phone = document.getElementById("memEditPhone").value.trim();
+      const email = document.getElementById("memEditEmail").value.trim().toLowerCase();
       const status = document.getElementById("memEditStatus").value;
       const note = document.getElementById("memEditNote").value.trim();
       const newPass = document.getElementById("memEditPass").value;
+      const phoneDigits = phone.replace(/[\s.\-()]/g, "");
+      const reservedUsernames = ["admin", "administrator", "root", "superadmin", "piusadmin"];
 
+      if (!/^[a-z0-9._]{3,24}$/.test(username)) {
+        showToast("Tên đăng nhập phải từ 3–24 ký tự viết liền không dấu!", "error");
+        return;
+      }
+      if (reservedUsernames.includes(username)) {
+        showToast("Tên đăng nhập này được dành riêng cho hệ thống quản trị!", "error");
+        return;
+      }
+      const duplicateUsername = members.find(m => (m.username || "").toLowerCase() === username && m.id !== existingId);
+      if (duplicateUsername) {
+        showToast("Tên đăng nhập này đã thuộc về một thành viên khác!", "error");
+        return;
+      }
+      if (!/^(\+?84|0)\d{8,10}$/.test(phoneDigits)) {
+        showToast("Số điện thoại không hợp lệ (VD: 0912345678)!", "error");
+        return;
+      }
+      if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        showToast("Vui lòng nhập Gmail hợp lệ (kết thúc bằng @gmail.com)!", "error");
+        return;
+      }
       if (!existingId && newPass.length < 6) {
         showToast("Mật khẩu thành viên mới phải ít nhất 6 ký tự!", "error");
         return;
@@ -4803,9 +5424,14 @@
         showToast("Mật khẩu mới phải ít nhất 6 ký tự!", "error");
         return;
       }
+      const duplicatePhone = members.find(m => (m.phone || "").replace(/[\s.\-()]/g, "") === phoneDigits && m.id !== existingId);
+      if (duplicatePhone) {
+        showToast("Số điện thoại này đã thuộc về một thành viên khác!", "error");
+        return;
+      }
       const duplicate = members.find(m => (m.email || "").toLowerCase() === email && m.id !== existingId);
       if (duplicate) {
-        showToast("Email này đã thuộc về một thành viên khác!", "error");
+        showToast("Gmail này đã thuộc về một thành viên khác!", "error");
         return;
       }
 
@@ -4813,8 +5439,9 @@
         const mem = members.find(m => m.id === existingId);
         if (!mem) return;
         mem.fullName = fullName;
-        mem.email = email;
+        mem.username = username;
         mem.phone = phone;
+        mem.email = email;
         mem.status = status;
         mem.note = note;
         if (newPass) mem.passwordHash = await hashPassword(newPass);
@@ -4823,12 +5450,14 @@
         const newMem = {
           id: "mem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
           fullName,
-          email,
+          username,
           phone,
+          email,
           passwordHash: await hashPassword(newPass),
           role: "member",
           status,
           note,
+          deliveredAlbums: [],
           createdAt: Date.now(),
           lastLoginAt: null
         };
@@ -4841,32 +5470,241 @@
       showToast("Đã cập nhật thành viên! Nhấn 'Lưu thao tác' để lưu lên Cloud.");
     });
 
-    window.toggleMemberLock = function(memberId) {
+    // ==================== 10.7 MEMBER DELIVERED ALBUMS MANAGEMENT (ADMIN) ====================
+    window.openMemberDeliveredModal = function(memberId) {
       const mem = members.find(m => m.id === memberId);
       if (!mem) return;
-      mem.status = mem.status === "locked" ? "active" : "locked";
-      markMemberDirty(mem.id, `${mem.status === "locked" ? "Khóa" : "Mở khóa"} thành viên: ${mem.fullName}`);
-      renderCmsTabContent();
-      showToast(`Đã ${mem.status === "locked" ? "khóa" : "mở khóa"} ${mem.fullName}! Nhấn 'Lưu thao tác' để lưu.`);
+      if (!Array.isArray(mem.deliveredAlbums)) mem.deliveredAlbums = [];
+      mdEditingMemberId = memberId;
+      document.getElementById("mdMemberSubtitle").textContent = `${mem.fullName}${mem.username ? " (@" + mem.username + ")" : ""}`;
+      document.getElementById("mdFormWrap").classList.add("hidden");
+      renderMemberDeliveredList();
+      if (mem.deliveredAlbums.length === 0) {
+        startEditMemberDeliveredAlbum();
+      }
+      document.getElementById("memberDeliveredModal").classList.remove("hidden");
     };
 
-    window.confirmDeleteMember = function(memberId) {
-      const mem = members.find(m => m.id === memberId);
-      openConfirm("Xóa thành viên", `Bạn có chắc muốn xóa tài khoản thành viên "${mem ? mem.fullName : ""}" khỏi hệ thống?`, () => {
-        members = members.filter(m => m.id !== memberId);
-        markMemberDeleted(memberId, "Xóa thành viên");
+    function renderMemberDeliveredList() {
+      const mem = members.find(m => m.id === mdEditingMemberId);
+      const wrap = document.getElementById("mdAlbumsList");
+      if (!mem || !wrap) return;
+      const list = Array.isArray(mem.deliveredAlbums) ? mem.deliveredAlbums : [];
+
+      if (list.length === 0) {
+        wrap.innerHTML = `
+          <div class="py-8 text-center rounded-2xl border border-dashed border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+            Thành viên này chưa có bộ ảnh đã chụp nào. Hãy điền thông tin bên dưới để thêm bộ ảnh đầu tiên.
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = list.map(alb => {
+        const photos = alb.photos || [];
+        const cover = (photos[0] && photos[0].url) || "";
+        return `
+          <div class="p-3.5 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              ${cover
+                ? `<img src="${cover}" onerror="handleDriveImgError(this, 'Album')" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-black/20" />`
+                : `<div class="w-16 h-16 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-2xl shrink-0">📁</div>`
+              }
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider accent-text truncate">${escapeHtml(alb.concept || "Bộ ảnh đã chụp")}${alb.shootDate ? " · " + escapeHtml(alb.shootDate) : ""}</p>
+                <h5 class="text-sm font-semibold truncate">${escapeHtml(alb.title)}</h5>
+                <p class="text-[11px] text-[var(--text-secondary)] truncate">
+                  ${photos.length} ảnh xem trước${alb.driveFolderUrl ? " · ✓ Có link Google Drive" : ""}${alb.location ? " · " + escapeHtml(alb.location) : ""}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditMemberDeliveredAlbum('${escapeJsAttr(alb.id)}')" class="px-3 py-1.5 rounded-lg bg-[#C8A97E] text-[#0D0D0F] text-xs font-semibold">✏️ Sửa</button>
+              <button type="button" onclick="confirmDeleteMemberDeliveredAlbum('${escapeJsAttr(alb.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white text-xs">🗑️ Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.startEditMemberDeliveredAlbum = function(albumId = null) {
+      const mem = members.find(m => m.id === mdEditingMemberId);
+      if (!mem) return;
+      const list = Array.isArray(mem.deliveredAlbums) ? mem.deliveredAlbums : [];
+      const alb = albumId ? list.find(a => a.id === albumId) : null;
+
+      document.getElementById("mdFormHeading").textContent = alb ? "Chỉnh Sửa Bộ Ảnh Đã Chụp" : "Thêm Bộ Ảnh Đã Chụp Mới";
+      document.getElementById("mdAlbumId").value = alb ? alb.id : "";
+      document.getElementById("mdTitle").value = alb ? alb.title : "";
+      document.getElementById("mdConcept").value = alb ? (alb.concept || "") : "";
+      document.getElementById("mdShootDate").value = alb ? (alb.shootDate || "") : formatDateDDMMYYYY(new Date());
+      document.getElementById("mdLocation").value = alb ? (alb.location || "") : "TP. Hồ Chí Minh";
+      document.getElementById("mdDriveFolderUrl").value = alb ? (alb.driveFolderUrl || "") : "";
+      document.getElementById("mdNote").value = alb ? (alb.note || "") : "";
+      mdEditingPhotos = alb ? JSON.parse(JSON.stringify(alb.photos || [])) : [];
+      document.getElementById("mdBulkUrlBox").classList.add("hidden");
+      renderMdPhotosEditor();
+
+      const formWrap = document.getElementById("mdFormWrap");
+      formWrap.classList.remove("hidden");
+      formWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.cancelEditMemberDeliveredAlbum = function() {
+      document.getElementById("mdFormWrap").classList.add("hidden");
+    };
+
+    function renderMdPhotosEditor() {
+      document.getElementById("mdPhotoCount").textContent = mdEditingPhotos.length;
+      const grid = document.getElementById("mdPhotosGrid");
+      if (mdEditingPhotos.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center py-5 text-xs text-[var(--text-secondary)]">Chưa có ảnh xem trước. Bạn có thể tải từ máy, chọn từ Google Drive hoặc chỉ gắn link thư mục Google Drive ở trên.</p>`;
+        return;
+      }
+      grid.innerHTML = mdEditingPhotos.map((p, idx) => `
+        <div class="rounded-xl overflow-hidden bg-[var(--bg-secondary)] border ${idx === 0 ? "border-[#C8A97E]" : "border-[var(--border-subtle)]"} flex flex-col">
+          <div class="relative aspect-square bg-black/20">
+            <img src="${p.url}" onerror="handleDriveImgError(this, 'Photo')" class="w-full h-full object-cover" />
+            ${idx === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#C8A97E] text-[#0D0D0F] text-[9px] font-bold">⭐ Bìa</span>` : ""}
+            <div class="absolute top-1 right-1 flex gap-1">
+              ${idx > 0 ? `<button type="button" onclick="setMdCoverPhoto(${idx})" title="Đặt làm ảnh bìa" class="p-1 rounded bg-black/75 text-amber-400 text-[10px]">⭐</button>` : ""}
+              <button type="button" onclick="deleteMdPhoto(${idx})" title="Xóa ảnh" class="p-1 rounded bg-rose-500/90 text-white text-[10px]">🗑️</button>
+            </div>
+          </div>
+          <div class="p-1.5 space-y-1">
+            <input type="text" value="${escapeHtml(p.caption || "")}" oninput="updateMdPhotoCaption(${idx}, this.value)" placeholder="Chú thích..." class="w-full px-2 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[10px]" />
+            <div class="flex justify-between text-[10px]">
+              <button type="button" onclick="moveMdPhoto(${idx}, -1)" class="px-1.5 py-0.5 rounded bg-[var(--bg-card)] hover:text-[#C8A97E]">◀</button>
+              <button type="button" onclick="moveMdPhoto(${idx}, 1)" class="px-1.5 py-0.5 rounded bg-[var(--bg-card)] hover:text-[#C8A97E]">▶</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("mdFilesInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+      showToast(`Đang nén ${files.length} ảnh...`);
+      for (const f of files) {
+        const dataUrl = await compressImageFile(f, 1000, 0.75);
+        mdEditingPhotos.push({ url: dataUrl, caption: "" });
+      }
+      e.target.value = "";
+      renderMdPhotosEditor();
+      showToast(`Đã thêm ${files.length} ảnh!`);
+    });
+
+    window.openDriveModalForMemberAlbum = function() {
+      openDriveModal({
+        mode: "multiple",
+        title: "Thêm Ảnh Đã Chụp Từ Google Drive Cho Thành Viên",
+        onInsert: (items) => {
+          items.forEach(item => mdEditingPhotos.push({ url: item.url, caption: item.name || "" }));
+          renderMdPhotosEditor();
+          showToast(`Đã thêm ${items.length} ảnh từ Google Drive!`);
+        }
+      });
+    };
+
+    window.toggleMdBulkUrlBox = function() {
+      document.getElementById("mdBulkUrlBox").classList.toggle("hidden");
+    };
+
+    window.addBulkUrlsToMemberAlbum = function() {
+      const lines = document.getElementById("mdBulkUrlsTextarea").value.split("\n").map(s => normalizeImageUrl(s)).filter(Boolean);
+      lines.forEach(url => mdEditingPhotos.push({ url, caption: "" }));
+      document.getElementById("mdBulkUrlsTextarea").value = "";
+      document.getElementById("mdBulkUrlBox").classList.add("hidden");
+      renderMdPhotosEditor();
+      showToast(`Đã thêm ${lines.length} ảnh!`);
+    };
+
+    window.deleteMdPhoto = function(idx) {
+      mdEditingPhotos.splice(idx, 1);
+      renderMdPhotosEditor();
+    };
+
+    window.setMdCoverPhoto = function(idx) {
+      const [item] = mdEditingPhotos.splice(idx, 1);
+      mdEditingPhotos.unshift(item);
+      renderMdPhotosEditor();
+    };
+
+    window.moveMdPhoto = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= mdEditingPhotos.length) return;
+      [mdEditingPhotos[idx], mdEditingPhotos[target]] = [mdEditingPhotos[target], mdEditingPhotos[idx]];
+      renderMdPhotosEditor();
+    };
+
+    window.updateMdPhotoCaption = function(idx, val) {
+      if (mdEditingPhotos[idx]) mdEditingPhotos[idx].caption = val;
+    };
+
+    document.getElementById("mdAlbumForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mem = members.find(m => m.id === mdEditingMemberId);
+      if (!mem) return;
+      if (!Array.isArray(mem.deliveredAlbums)) mem.deliveredAlbums = [];
+
+      const title = document.getElementById("mdTitle").value.trim();
+      const concept = document.getElementById("mdConcept").value.trim();
+      const shootDate = document.getElementById("mdShootDate").value.trim();
+      const location = document.getElementById("mdLocation").value.trim();
+      const driveFolderUrl = document.getElementById("mdDriveFolderUrl").value.trim();
+      const note = document.getElementById("mdNote").value.trim();
+
+      if (mdEditingPhotos.length === 0 && !driveFolderUrl) {
+        showToast("Vui lòng thêm ít nhất 1 ảnh xem trước hoặc dán link thư mục Google Drive!", "error");
+        return;
+      }
+
+      const id = document.getElementById("mdAlbumId").value || ("malb-" + Date.now());
+      const payload = {
+        id,
+        title,
+        concept,
+        shootDate,
+        location,
+        driveFolderUrl,
+        note,
+        photos: JSON.parse(JSON.stringify(mdEditingPhotos)),
+        updatedAt: Date.now()
+      };
+
+      const idx = mem.deliveredAlbums.findIndex(a => a.id === id);
+      if (idx >= 0) mem.deliveredAlbums[idx] = payload;
+      else mem.deliveredAlbums.unshift(payload);
+
+      markMemberDirty(mem.id, `Cập nhật bộ ảnh đã chụp (${title}) cho ${mem.fullName}`);
+      renderMemberDeliveredList();
+      document.getElementById("mdFormWrap").classList.add("hidden");
+      renderCmsTabContent();
+      showToast("Đã áp dụng bộ ảnh cho thành viên! Nhấn 'Lưu thao tác' để lưu lên Cloud.");
+    });
+
+    window.confirmDeleteMemberDeliveredAlbum = function(albumId) {
+      const mem = members.find(m => m.id === mdEditingMemberId);
+      if (!mem) return;
+      const alb = (mem.deliveredAlbums || []).find(a => a.id === albumId);
+      openConfirm("Xóa bộ ảnh đã giao", `Bạn có chắc muốn xóa bộ ảnh "${alb ? alb.title : ""}" khỏi tài khoản của ${mem.fullName}?`, () => {
+        mem.deliveredAlbums = (mem.deliveredAlbums || []).filter(a => a.id !== albumId);
+        markMemberDirty(mem.id, `Xóa bộ ảnh đã chụp của ${mem.fullName}`);
+        renderMemberDeliveredList();
         renderCmsTabContent();
-        showToast("Đã xóa thành viên! Nhấn 'Lưu thao tác' để lưu.");
+        showToast("Đã xóa bộ ảnh! Nhấn 'Lưu thao tác' để lưu lên Cloud.");
       });
     };
 
     window.exportMembersCsv = function() {
       const csvCell = (v) => '"' + String(v != null ? v : "").replace(/"/g, '""') + '"';
-      const header = ["Họ và tên", "Email", "Số điện thoại", "Trạng thái", "Ngày đăng ký", "Đăng nhập gần nhất", "Ghi chú"];
+      const header = ["Họ và tên", "Tên đăng nhập", "Số điện thoại", "Gmail", "Trạng thái", "Ngày đăng ký", "Đăng nhập gần nhất", "Ghi chú"];
       const rows = members.map(m => [
         m.fullName || "",
-        m.email || "",
+        m.username || "",
         m.phone || "",
+        m.email || "",
         m.status === "locked" ? "Đã khóa" : "Hoạt động",
         formatTimestampVN(m.createdAt),
         formatTimestampVN(m.lastLoginAt),
@@ -4917,6 +5755,7 @@
             const q = memberSearchQuery.toLowerCase();
             return (
               (m.fullName || "").toLowerCase().includes(q) ||
+              (m.username || "").toLowerCase().includes(q) ||
               (m.email || "").toLowerCase().includes(q) ||
               (m.phone || "").toLowerCase().includes(q) ||
               (m.note || "").toLowerCase().includes(q)
@@ -4950,7 +5789,7 @@
             <!-- Toolbar -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <input type="text" value="${escapeHtml(memberSearchQuery)}" oninput="setMemberSearch(this.value)" placeholder="Tìm tên, email, SĐT, ghi chú..." class="w-full sm:w-64 px-4 py-2 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
+                <input type="text" value="${escapeHtml(memberSearchQuery)}" oninput="setMemberSearch(this.value)" placeholder="Tìm họ tên, tên đăng nhập, Gmail, SĐT..." class="w-full sm:w-64 px-4 py-2 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[#C8A97E] focus:outline-none text-xs" />
                 <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs">
                   <button type="button" onclick="setMemberStatusFilter('all')" class="px-2.5 py-1 rounded-lg transition ${memberStatusFilter === "all" ? "accent-bg text-[#0D0D0F] font-semibold" : "text-[var(--text-secondary)]"}">Tất cả</button>
                   <button type="button" onclick="setMemberStatusFilter('active')" class="px-2.5 py-1 rounded-lg transition ${memberStatusFilter === "active" ? "bg-emerald-500 text-white font-semibold" : "text-[var(--text-secondary)]"}">Hoạt động</button>
@@ -4981,6 +5820,7 @@
                       <div class="min-w-0 space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <h4 class="text-sm font-semibold truncate">${escapeHtml(m.fullName)}</h4>
+                          ${m.username ? `<span class="px-2 py-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] font-mono accent-text">@${escapeHtml(m.username)}</span>` : ""}
                           <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${locked ? "bg-rose-500/20 text-rose-400" : "bg-emerald-500/20 text-emerald-400"}">
                             ${locked ? "Đã khóa" : "Hoạt động"}
                           </span>
@@ -4992,11 +5832,13 @@
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-secondary)]/80">
                           <span>🕒 Đăng ký: ${formatTimestampVN(m.createdAt)}</span>
                           <span>🔑 Đăng nhập gần nhất: ${formatTimestampVN(m.lastLoginAt)}</span>
+                          <span class="accent-text font-medium">📸 ${(m.deliveredAlbums || []).length} bộ ảnh đã chụp</span>
                         </div>
                         ${m.note ? `<p class="text-[11px] accent-text italic mt-1">📝 ${escapeHtml(m.note)}</p>` : ""}
                       </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="openMemberDeliveredModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition">📸 Bộ ảnh đã chụp (${(m.deliveredAlbums || []).length})</button>
                       <button type="button" onclick="openMemberEditModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-[#C8A97E] text-[#0D0D0F] text-xs font-semibold">✏️ Sửa / Ghi chú</button>
                       <button type="button" onclick="toggleMemberLock('${m.id}')" class="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-amber-400 text-xs">${locked ? "🔓 Mở khóa" : "🔒 Khóa"}</button>
                       <button type="button" onclick="confirmDeleteMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white text-xs">🗑️ Xóa</button>
@@ -5421,6 +6263,14 @@
         if (e.key === "Escape") closeLightbox();
         if (e.key === "ArrowRight") nextLightboxPhoto();
         if (e.key === "ArrowLeft") prevLightboxPhoto();
+      }
+      if (e.key === "Escape") closeBookingCalendar();
+    });
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("bookingCalendarPopover");
+      if (pop && !pop.classList.contains("hidden") && !e.target.closest("#bookingDateWrapper")) {
+        closeBookingCalendar();
       }
     });
 
