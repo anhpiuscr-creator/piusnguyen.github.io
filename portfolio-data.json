@@ -27,9 +27,9 @@
       },
       {
         "id": "gear-2",
-        "name": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
-        "category": "Ống kính",
         "icon": "🔭",
+        "category": "Ống kính",
+        "name": "Nikkor Z 180-600mm F/5.6-6.3 VR",
         "description": "Telephoto zoom sắc nét, hiệu ứng xóa phông điện ảnh"
       },
       {
@@ -586,5 +586,5 @@
     }
   ],
   "members": [],
-  "updatedAt": 1798574923294
+  "updatedAt": 1798575112362
 }
