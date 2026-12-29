@@ -79,7 +79,7 @@
       "senderEmail": "anhpius.cr@gmail.com",
       "senderName": "Pius Nguyễn Studio",
       "provider": "apps_script",
-      "appsScriptUrl": "",
+      "appsScriptUrl": "https://script.google.com/macros/s/AKfycbynlGOlQuLHPPOrU2pokviBDKnovhRNGOKgXmhb9qD-dXpIq01pNV-iqo47ZnetsHhdcw/exec",
       "appsScriptSecret": "pius_otp_2026",
       "emailJsServiceId": "",
       "emailJsTemplateId": "",
@@ -586,5 +586,5 @@
     }
   ],
   "members": [],
-  "updatedAt": 1798575112362
+  "updatedAt": 1798575956797
 }
