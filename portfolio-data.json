@@ -1,0 +1,585 @@
+{
+  "siteConfig": {
+    "adminPassword": "pius2026",
+    "brandName": "PIUS NGUYỄN",
+    "heroBadge": "Nhiếp ảnh gia tại TP. Hồ Chí Minh",
+    "heroTitle": "Ghi Lại Cảm Xúc Qua Từng Khung Hình",
+    "heroSubtitle": "Phong cách nhiếp ảnh chân thực, tối giản và giàu chiều sâu điện ảnh. Nơi ánh sáng tự nhiên và những khoảnh khắc đời thực hòa quyện thành câu chuyện của riêng bạn.",
+    "heroImage": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1800&q=85",
+    "conceptsEyebrow": "Dịch vụ & Phong cách",
+    "conceptsTitle": "Các Danh Mục Concept",
+    "conceptsSubtitle": "Nhấn vào từng danh mục để khám phá trọn vẹn các bộ ảnh khách hàng thực tế.",
+    "galleryEyebrow": "Tác phẩm tuyển chọn",
+    "galleryTitle": "Bộ Ảnh Nổi Bật",
+    "aboutEyebrow": "Về tôi",
+    "aboutTitle": "Xin chào, tôi là Pius Nguyễn",
+    "aboutBio1": "Là một nhiếp ảnh gia tự do tại TP. Hồ Chí Minh, tôi tin rằng những bức ảnh đẹp nhất đến từ khoảnh khắc bạn thực sự là chính mình dưới nguồn ánh sáng tự nhiên.",
+    "aboutBio2": "Từ chân dung tối giản mang hơi thở điện ảnh, câu chuyện tình yêu dịu dàng của các cặp đôi đến nhịp đập sôi động của các giải chạy và sự kiện — mỗi khung hình đều được chăm chút tỉ mỉ.",
+    "aboutImage": "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=85",
+    "gearTitle": "Thiết bị & Công cụ",
+    "gearList": [
+      {
+        "id": "gear-1",
+        "name": "Sony A7 III",
+        "category": "Máy ảnh",
+        "icon": "📷",
+        "description": "Full-frame 24.2MP BSI CMOS, 693 điểm lấy nét theo pha, quay 4K HDR & pin Z dung lượng cao"
+      },
+      {
+        "id": "gear-2",
+        "icon": "🔭",
+        "category": "Ống kính",
+        "name": "Nikkor Z 180-600mm F/5.6-6.3 VR",
+        "description": "Telephoto zoom sắc nét, hiệu ứng xóa phông điện ảnh"
+      },
+      {
+        "id": "gear-3",
+        "icon": "🎥",
+        "category": "Quay phim",
+        "name": "DJI Osmo Action 4",
+        "description": "Quay hậu trường BTS, góc rộng & vlog 4K mượt mà"
+      },
+      {
+        "id": "gear-4",
+        "icon": "🎬",
+        "category": "Hậu kỳ",
+        "name": "CapCut",
+        "description": "Dựng phim, chỉnh màu & biên tập nội dung nhanh chóng"
+      }
+    ],
+    "contactEyebrow": "Liên hệ & Đặt lịch",
+    "contactTitle": "Cùng Tạo Nên Bộ Ảnh Của Bạn",
+    "contactSubtitle": "Để lại thông tin bên dưới, tôi sẽ kiểm tra lịch và phản hồi bạn trong vòng 24 giờ.",
+    "contactEmail": "booking@piusnguyen.studio",
+    "contactLocation": "TP. Hồ Chí Minh & Các tỉnh lân cận",
+    "socials": {
+      "instagram": {
+        "label": "Instagram",
+        "handle": "@_piusnguyen",
+        "url": "https://instagram.com/_piusnguyen"
+      },
+      "tiktok": {
+        "label": "TikTok",
+        "handle": "@anh_pius",
+        "url": "https://tiktok.com/@anh_pius"
+      },
+      "facebook": {
+        "label": "Facebook",
+        "handle": "piusnguyen.79",
+        "url": "https://facebook.com/piusnguyen.79"
+      }
+    },
+    "footerText": "© 2026 Pius Nguyễn Photography · TP. Hồ Chí Minh. All rights reserved.",
+    "googleDrive": {
+      "defaultFolderUrl": "",
+      "apiKey": "",
+      "clientId": ""
+    },
+    "otpMailConfig": {
+      "senderEmail": "anhpius.cr@gmail.com",
+      "senderName": "Pius Nguyễn Studio",
+      "provider": "apps_script",
+      "appsScriptUrl": "",
+      "appsScriptSecret": "pius_otp_2026",
+      "emailJsServiceId": "",
+      "emailJsTemplateId": "",
+      "emailJsPublicKey": "",
+      "allowDemoFallback": false
+    },
+    "layout": {
+      "gridType": "grid",
+      "columns": 3,
+      "aspectRatio": "aspect-[3/4]",
+      "accentColor": "#C8A97E",
+      "sectionOrder": [
+        "hero",
+        "concepts",
+        "gallery",
+        "customSections",
+        "about",
+        "contact"
+      ],
+      "hiddenSections": []
+    },
+    "categories": [
+      {
+        "id": "cat-don",
+        "name": "Chụp Đơn",
+        "subLabel": "01 · Solo / Portrait",
+        "description": "Chân dung cá nhân, nàng thơ, thời trang đường phố, áo dài & lookbook studio.",
+        "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+        "subTags": [
+          "Nàng thơ",
+          "Street Style",
+          "Studio",
+          "Áo dài",
+          "Vintage Film"
+        ]
+      },
+      {
+        "id": "cat-doi",
+        "name": "Chụp Đôi",
+        "subLabel": "02 · Couple / Pre-wedding",
+        "description": "Bộ ảnh kỷ niệm, dạo phố tự nhiên, câu chuyện tình yêu & pre-wedding nhẹ nhàng.",
+        "cover": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85",
+        "subTags": [
+          "Dạo phố",
+          "Pre-wedding",
+          "Hoàng hôn",
+          "Đà Lạt",
+          "Kỷ niệm"
+        ]
+      },
+      {
+        "id": "cat-sukien",
+        "name": "Chụp Sự Kiện",
+        "subLabel": "03 · Event / Running",
+        "description": "Phóng sự sự kiện, giải chạy Marathon, workshop thương hiệu & đêm nhạc sân khấu.",
+        "cover": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85",
+        "subTags": [
+          "Giải chạy",
+          "Workshop",
+          "Âm nhạc",
+          "Tiệc thương hiệu"
+        ]
+      }
+    ],
+    "customSections": []
+  },
+  "albums": [
+    {
+      "id": "alb-don-1",
+      "title": "Nắng Chiều Sài Gòn",
+      "categoryId": "cat-don",
+      "client": "Minh Anh",
+      "location": "Quận 1, TP.HCM · 2026",
+      "subTag": "Nàng thơ",
+      "exif": "Nikon Z8 · 85mm · f/1.8 · ISO 100",
+      "story": "Ánh nắng cuối ngày xuyên qua tán cây cổ thụ trung tâm mang lại sắc vàng điện ảnh.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khung hình đầu tiên dưới nắng 4h chiều"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh mắt tự nhiên"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khoảnh khắc dạo bước"
+        }
+      ]
+    },
+    {
+      "id": "alb-don-2",
+      "title": "Tĩnh Lặng Studio",
+      "categoryId": "cat-don",
+      "client": "Khánh Linh",
+      "location": "Studio Quận 3 · 2026",
+      "subTag": "Studio",
+      "exif": "Nikon Z8 · 85mm · f/2.2 · ISO 64",
+      "story": "Bố cục tối giản tôn lên thần thái và đường nét cảm xúc.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh sáng một đèn cổ điển"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Cận cảnh cảm xúc"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Chân dung tương phản"
+        }
+      ]
+    },
+    {
+      "id": "alb-don-3",
+      "title": "Nhịp Sống Phố Thị",
+      "categoryId": "cat-don",
+      "client": "Thảo Vy",
+      "location": "Nguyễn Huệ · 2026",
+      "subTag": "Street Style",
+      "exif": "Nikon Z8 · 35mm · f/1.4 · ISO 200",
+      "story": "Lookbook thời trang đường phố hiện đại giữa kiến trúc đô thị.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Chuyển động giữa phố"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Phong cách tối giản"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Góc máy thấp điện ảnh"
+        }
+      ]
+    },
+    {
+      "id": "alb-don-4",
+      "title": "Hương Sắc Áo Dài",
+      "categoryId": "cat-don",
+      "client": "Ngọc Hân",
+      "location": "Bảo tàng TP.HCM · 2026",
+      "subTag": "Áo dài",
+      "exif": "Nikon Z8 · 50mm · f/1.8 · ISO 100",
+      "story": "Nét duyên dáng truyền thống trong không gian kiến trúc Đông Dương.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Dáng mềm bên hành lang cổ"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nụ cười dịu dàng"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nắng sớm qua khung cửa"
+        }
+      ]
+    },
+    {
+      "id": "alb-don-5",
+      "title": "Ký Ức Phim Cũ",
+      "categoryId": "cat-don",
+      "client": "Gia Bảo",
+      "location": "Chung cư cũ Q.1 · 2025",
+      "subTag": "Vintage Film",
+      "exif": "Nikon Z8 · 35mm · f/2 · ISO 400",
+      "story": "Tông màu hoài niệm đậm chất điện ảnh Hồng Kông thập niên 90.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Góc ban công chiều"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Chân dung nam tính"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh đèn vàng ấm"
+        }
+      ]
+    },
+    {
+      "id": "alb-don-6",
+      "title": "Vườn Hoa Sớm Mai",
+      "categoryId": "cat-don",
+      "client": "Phương Trinh",
+      "location": "Thảo Cầm Viên · 2026",
+      "subTag": "Nàng thơ",
+      "exif": "Nikon Z8 · 85mm · f/1.4 · ISO 100",
+      "story": "Trong trẻo và nhẹ nhàng giữa không gian xanh mát buổi sáng.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nắng mai trong trẻo"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Góc nghiêng dịu dàng"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Hòa mình cùng thiên nhiên"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-1",
+      "title": "Bình Yên Bên Nhau",
+      "categoryId": "cat-doi",
+      "client": "Hoàng & My",
+      "location": "Thảo Điền · 2026",
+      "subTag": "Dạo phố",
+      "exif": "Nikon Z8 · 50mm · f/1.4 · ISO 200",
+      "story": "Buổi chiều dạo phố không kịch bản, chỉ có tiếng cười và cái nắm tay.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nắm tay qua phố nhỏ"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh mắt dành cho nhau"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nụ cười hạnh phúc"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-2",
+      "title": "Mùa Thu Đà Lạt",
+      "categoryId": "cat-doi",
+      "client": "Tuấn & Nhi",
+      "location": "Đà Lạt · 2026",
+      "subTag": "Đà Lạt",
+      "exif": "Nikon Z8 · 50mm · f/1.8 · ISO 125",
+      "story": "Pre-wedding giữa sương sớm cao nguyên và rừng thông lãng mạn.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Giữa rừng thông sớm"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Lời hẹn ước"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khoảnh khắc lắng đọng"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-3",
+      "title": "Hoàng Hôn Hồ Tràm",
+      "categoryId": "cat-doi",
+      "client": "Khoa & Trâm",
+      "location": "Hồ Tràm · 2025",
+      "subTag": "Hoàng hôn",
+      "exif": "Nikon Z8 · 85mm · f/1.8 · ISO 100",
+      "story": "Kỷ niệm 3 năm yêu nhau bên tiếng sóng biển và nắng chiều.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Dạo bước trên bờ cát"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nắng vàng cuối chân trời"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Cái ôm thật chặt"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-4",
+      "title": "Hẹn Hò Cuối Tuần",
+      "categoryId": "cat-doi",
+      "client": "Đức & Hà",
+      "location": "Quận 2, TP.HCM · 2026",
+      "subTag": "Kỷ niệm",
+      "exif": "Nikon Z8 · 35mm · f/1.8 · ISO 250",
+      "story": "Quán cà phê quen thuộc và những câu chuyện không hồi kết.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Cà phê sáng cùng nhau"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Góc phố quen"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Tiếng cười giòn tan"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-5",
+      "title": "Ngày Chung Đôi",
+      "categoryId": "cat-doi",
+      "client": "Nam & Phương",
+      "location": "Biệt thự cổ Q.3 · 2026",
+      "subTag": "Pre-wedding",
+      "exif": "Nikon Z8 · 50mm · f/1.4 · ISO 100",
+      "story": "Phong cách tối giản thanh lịch, giữ trọn vẻ sang trọng vượt thời gian.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Váy cưới tối giản"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh nhìn say đắm"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khoảnh khắc thiêng liêng"
+        }
+      ]
+    },
+    {
+      "id": "alb-doi-6",
+      "title": "Chiều Thủ Thiêm",
+      "categoryId": "cat-doi",
+      "client": "Long & Châu",
+      "location": "Công viên Thủ Thiêm · 2026",
+      "subTag": "Hoàng hôn",
+      "exif": "Nikon Z8 · 85mm · f/1.8 · ISO 160",
+      "story": "Ngắm đường chân trời thành phố lên đèn cùng người thương.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Bóng dáng dưới chiều tà"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Gió sông mát lành"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Cùng nhìn về một hướng"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-1",
+      "title": "Khoảnh Khắc Về Đích",
+      "categoryId": "cat-sukien",
+      "client": "HCMC Marathon",
+      "location": "Quận 1, TP.HCM · 2026",
+      "subTag": "Giải chạy",
+      "exif": "Nikon Z8 · 180-600mm VR · f/5.6 · 1/2000s",
+      "story": "Bắt trọn ý chí bền bỉ và nụ cười vỡ òa của các vận động viên lúc bình minh.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Cú nước rút quyết định"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Đoàn chạy lúc hừng đông"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Chiến thắng bản thân"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-2",
+      "title": "Đêm Nhạc Acoustic",
+      "categoryId": "cat-sukien",
+      "client": "Soul Livehouse",
+      "location": "Quận 1 · 2026",
+      "subTag": "Âm nhạc",
+      "exif": "Nikon Z8 · 35mm · f/1.8 · ISO 1600",
+      "story": "Ánh đèn sân khấu huyền ảo hòa quyện cùng giai điệu mộc mạc.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khán giả hòa nhịp"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Ánh sáng sân khấu"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khoảnh khắc thăng hoa"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-3",
+      "title": "Workshop Sáng Tạo",
+      "categoryId": "cat-sukien",
+      "client": "Creative Hub",
+      "location": "Thảo Điền, Q.2 · 2026",
+      "subTag": "Workshop",
+      "exif": "Nikon Z8 · 24-70mm · f/2.8 · ISO 800",
+      "story": "Góc nhìn phóng sự chân thực về sự kết nối và cảm hứng sáng tạo.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Diễn giả chia sẻ"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Không gian hội thảo"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Tương tác sôi nổi"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-4",
+      "title": "Gala Dinner Thương Hiệu",
+      "categoryId": "cat-sukien",
+      "client": "Aura Luxury",
+      "location": "Landmark 81 · 2026",
+      "subTag": "Tiệc thương hiệu",
+      "exif": "Nikon Z8 · 50mm · f/1.8 · ISO 1250",
+      "story": "Không khí sang trọng và những khoảnh khắc nâng ly đáng nhớ.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Nâng ly khai tiệc"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Bàn tiệc lung linh"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khách mời rạng rỡ"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-5",
+      "title": "Trail Run Núi Dinh",
+      "categoryId": "cat-sukien",
+      "client": "Vietnam Trail",
+      "location": "Bà Rịa - Vũng Tàu · 2025",
+      "subTag": "Giải chạy",
+      "exif": "Nikon Z8 · 180-600mm VR · f/6.3 · 1/1600s",
+      "story": "Ghi lại từng bước chạy vượt địa hình đồi núi đầy thử thách.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Vượt dốc giữa rừng"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Tập trung cao độ"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Đồng đội tiếp sức"
+        }
+      ]
+    },
+    {
+      "id": "alb-sk-6",
+      "title": "Triển Lãm Nghệ Thuật",
+      "categoryId": "cat-sukien",
+      "client": "Saigon Art Space",
+      "location": "Quận 3, TP.HCM · 2026",
+      "subTag": "Workshop",
+      "exif": "Nikon Z8 · 35mm · f/2 · ISO 640",
+      "story": "Không gian trưng bày đương đại và góc nhìn của người thưởng lãm.",
+      "photos": [
+        {
+          "url": "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Khách tham quan triển lãm"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Giao lưu cùng nghệ sĩ"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85",
+          "caption": "Góc trưng bày ánh sáng"
+        }
+      ]
+    }
+  ],
+  "members": [],
+  "updatedAt": 1798574316403
+}
