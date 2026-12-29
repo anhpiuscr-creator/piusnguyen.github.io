@@ -144,7 +144,12 @@
         ]
       }
     ],
-    "customSections": []
+    "customSections": [],
+    "githubRepo": {
+      "owner": "anhpiuscr-creator",
+      "repo": "piusnguyen.github.io",
+      "branch": "main"
+    }
   },
   "albums": [
     {
@@ -581,5 +586,5 @@
     }
   ],
   "members": [],
-  "updatedAt": 1798574316403
+  "updatedAt": 1798574855086
 }
