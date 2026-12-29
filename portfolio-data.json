@@ -585,6 +585,21 @@
       ]
     }
   ],
-  "members": [],
-  "updatedAt": 1798575956797
+  "members": [
+    {
+      "id": "mem-1798576225576-ghtp",
+      "fullName": "phuc",
+      "username": "phuc",
+      "phone": "0343898483",
+      "email": "tamcrboy@gmail.com",
+      "passwordHash": "ec7ae7b38e1928d0ab6644c04ba1385cb76b096f220beea876d274a71b220098",
+      "role": "member",
+      "status": "active",
+      "note": "",
+      "deliveredAlbums": [],
+      "createdAt": 1798576225577,
+      "lastLoginAt": null
+    }
+  ],
+  "updatedAt": 1798576228531
 }
