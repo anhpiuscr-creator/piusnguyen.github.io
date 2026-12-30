@@ -27,10 +27,10 @@
       },
       {
         "id": "gear-2",
-        "icon": "🔭",
-        "category": "Ống kính",
-        "name": "Nikkor Z 180-600mm F/5.6-6.3 VR",
-        "description": "Telephoto zoom sắc nét, hiệu ứng xóa phông điện ảnh"
+        "name": "Adobe Photoshop",
+        "category": "Hậu kỳ",
+        "icon": "💻",
+        "description": "Công cụ retouch da, xử lý hậu kỳ chuyên sâu & Generative Fill AI chuẩn ngành nhiếp ảnh"
       },
       {
         "id": "gear-3",
@@ -45,6 +45,20 @@
         "category": "Hậu kỳ",
         "name": "CapCut",
         "description": "Dựng phim, chỉnh màu & biên tập nội dung nhanh chóng"
+      },
+      {
+        "id": "gear-1798602283764",
+        "name": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
+        "category": "Ống kính",
+        "icon": "🔭",
+        "description": "Ống kính Zoom 28-200mm, khẩu độ f/2.8-5.6, chuyên thể thao, sự kiện & xóa phông xa"
+      },
+      {
+        "id": "gear-1798602322932",
+        "name": "Adobe Lightroom Classic",
+        "category": "Hậu kỳ",
+        "icon": "💻",
+        "description": "Phần mềm quản lý thư viện & chỉnh màu ảnh RAW chuyên nghiệp, tích hợp Masking & Denoise AI"
       }
     ],
     "contactEyebrow": "Liên hệ & Đặt lịch",
@@ -618,5 +632,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798576404764
+  "updatedAt": 1798602333869
 }
