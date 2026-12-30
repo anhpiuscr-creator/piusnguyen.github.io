@@ -168,27 +168,32 @@
   "albums": [
     {
       "id": "alb-don-1",
-      "title": "Nắng Chiều Sài Gòn",
+      "title": "HongKhong bên hông chợ",
       "categoryId": "cat-don",
       "client": "Minh Anh",
-      "location": "Quận 1, TP.HCM · 2026",
-      "subTag": "Nàng thơ",
-      "exif": "Nikon Z8 · 85mm · f/1.8 · ISO 100",
+      "location": "Quận 5, TP.HCM · 2026",
+      "subTag": "Vingtage",
+      "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
       "story": "Ánh nắng cuối ngày xuyên qua tán cây cổ thụ trung tâm mang lại sắc vàng điện ảnh.",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Khung hình đầu tiên dưới nắng 4h chiều"
+          "url": "https://drive.google.com/thumbnail?id=1gD6-84egZ1dX348adyzmUL9QlqLoETJS&sz=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Ánh mắt tự nhiên"
+          "url": "https://drive.google.com/thumbnail?id=11YFH8Xe0Bx7XupXcBz-6AI1Tr0rgoPGz&sz=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Khoảnh khắc dạo bước"
+          "url": "https://drive.google.com/thumbnail?id=1cSHTSL7i8ETXhRT0tg64_leph2_8bXGJ&sz=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://drive.google.com/thumbnail?id=1nvZkAhdp3q7RQ-vDabnwYG5qSWdc-0wc&sz=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798602595900
     },
     {
       "id": "alb-don-2",
@@ -632,5 +637,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798602333869
+  "updatedAt": 1798602613441
 }
