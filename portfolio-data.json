@@ -206,6 +206,14 @@
       "story": "Bố cục tối giản tôn lên thần thái và đường nét cảm xúc.",
       "photos": [
         {
+          "url": "https://lh3.googleusercontent.com/d/1LTHadEuFNBdC6AY1puSuPCbdrNzA5WDH=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1LZeEe-RrfUrAGisoQyNrDur9d1kzL3z5=w1600",
+          "caption": ""
+        },
+        {
           "url": "https://lh3.googleusercontent.com/d/1KVCYKkAUL3R2YbeDZvdKXPEtWtiG3rgU=w1600",
           "caption": ""
         },
@@ -216,17 +224,9 @@
         {
           "url": "https://lh3.googleusercontent.com/d/1L4JmJgrYinaHNpULgYK3PfUxQSe55HPt=w1600",
           "caption": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/d/1LZeEe-RrfUrAGisoQyNrDur9d1kzL3z5=w1600",
-          "caption": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/d/1LTHadEuFNBdC6AY1puSuPCbdrNzA5WDH=w1600",
-          "caption": ""
         }
       ],
-      "updatedAt": 1798603025021
+      "updatedAt": 1798615816559
     },
     {
       "id": "alb-don-3",
@@ -273,25 +273,42 @@
       "id": "alb-don-4",
       "title": "Hương Sắc Áo Dài",
       "categoryId": "cat-don",
-      "client": "Ngọc Hân",
-      "location": "Bảo tàng TP.HCM · 2026",
+      "client": "Uyên Vũ",
+      "location": "Thủ Đức",
       "subTag": "Áo dài",
-      "exif": "Nikon Z8 · 50mm · f/1.8 · ISO 100",
-      "story": "Nét duyên dáng truyền thống trong không gian kiến trúc Đông Dương.",
+      "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
+      "story": "Nét duyên dáng truyền thống trong không gian cây xanh thơ mộng",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Dáng mềm bên hành lang cổ"
+          "url": "https://lh3.googleusercontent.com/d/1b950BGUEFoxkqfIucJzjXIxdcRazJD1U=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Nụ cười dịu dàng"
+          "url": "https://lh3.googleusercontent.com/d/1w3s91ExV_WNaxq7ChKbTP94mXpePkJXH=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Nắng sớm qua khung cửa"
+          "url": "https://lh3.googleusercontent.com/d/1-IJi3CjFYsvlhaOG4qRavaZJpP1hLTEX=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1DUg-4SHQoqxd1SiEUteLNe8u55R7JrsV=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1r8NyuEB5-FCd-94UHjkak5uOtxyg9wee=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1e8olRUxqafc0v9Z2_UWpFXc-ZDmi9Cj0=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1Yvhvw-igZuI6mBEcVtg_jb2cgHfiDYvq=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798615577598
     },
     {
       "id": "alb-don-5",
@@ -663,5 +680,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798607072645
+  "updatedAt": 1798615819123
 }
