@@ -230,27 +230,44 @@
     },
     {
       "id": "alb-don-3",
-      "title": "Nhịp Sống Phố Thị",
+      "title": "Noel Noanh",
       "categoryId": "cat-don",
-      "client": "Thảo Vy",
-      "location": "Nguyễn Huệ · 2026",
-      "subTag": "Street Style",
-      "exif": "Nikon Z8 · 35mm · f/1.4 · ISO 200",
-      "story": "Lookbook thời trang đường phố hiện đại giữa kiến trúc đô thị.",
+      "client": "Ngọc Trâm",
+      "location": "Bình Thạnh - Noel",
+      "subTag": "View Noel",
+      "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
+      "story": "noel noanh",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Chuyển động giữa phố"
+          "url": "https://lh3.googleusercontent.com/d/1jCQE9aJTFZvbEQ1jtA90fvEl7zr8VUfB=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Phong cách tối giản"
+          "url": "https://lh3.googleusercontent.com/d/1gtyZYvSxnKgmzDk9l54ps7P3nih9vLKK=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Góc máy thấp điện ảnh"
+          "url": "https://lh3.googleusercontent.com/d/1Q4D0kgtDcZvZkny-mcC0RCdvXB2rvI_s=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1eQi3lpjzKdqcAvZQLJXvbZ1Q40Hx-Dd-=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1etBzPzvR6PZOvu7gJEse5SjTEN5FjDj_=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1R232zuatwlwSpsD7EYVYum3SoH5u4t25=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1AWIBv-7F5YjDwVatxC5DIfDsGcHBpE-w=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798605538672
     },
     {
       "id": "alb-don-4",
@@ -646,5 +663,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798603169333
+  "updatedAt": 1798605547201
 }
