@@ -197,27 +197,36 @@
     },
     {
       "id": "alb-don-2",
-      "title": "Tĩnh Lặng Studio",
+      "title": "Nàng thơ mùa đông",
       "categoryId": "cat-don",
-      "client": "Khánh Linh",
+      "client": "Nhi",
       "location": "Studio Quận 3 · 2026",
       "subTag": "Studio",
-      "exif": "Nikon Z8 · 85mm · f/2.2 · ISO 64",
+      "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
       "story": "Bố cục tối giản tôn lên thần thái và đường nét cảm xúc.",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Ánh sáng một đèn cổ điển"
+          "url": "https://lh3.googleusercontent.com/d/1KVCYKkAUL3R2YbeDZvdKXPEtWtiG3rgU=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Cận cảnh cảm xúc"
+          "url": "https://lh3.googleusercontent.com/d/1KYKUp8QBq_gUkocwT-rTe19VnIiUg_5p=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Chân dung tương phản"
+          "url": "https://lh3.googleusercontent.com/d/1L4JmJgrYinaHNpULgYK3PfUxQSe55HPt=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1LZeEe-RrfUrAGisoQyNrDur9d1kzL3z5=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1LTHadEuFNBdC6AY1puSuPCbdrNzA5WDH=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798603025021
     },
     {
       "id": "alb-don-3",
@@ -637,5 +646,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798602649501
+  "updatedAt": 1798603169333
 }
