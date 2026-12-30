@@ -170,12 +170,16 @@
       "id": "alb-don-1",
       "title": "HongKhong bên hông chợ",
       "categoryId": "cat-don",
-      "client": "Minh Anh",
+      "client": "Tuấn Thiệu",
       "location": "Quận 5, TP.HCM · 2026",
-      "subTag": "Vingtage",
+      "subTag": "Vingtage Film",
       "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
       "story": "Ánh nắng cuối ngày xuyên qua tán cây cổ thụ trung tâm mang lại sắc vàng điện ảnh.",
       "photos": [
+        {
+          "url": "https://drive.google.com/thumbnail?id=1nvZkAhdp3q7RQ-vDabnwYG5qSWdc-0wc&sz=w1600",
+          "caption": ""
+        },
         {
           "url": "https://drive.google.com/thumbnail?id=1gD6-84egZ1dX348adyzmUL9QlqLoETJS&sz=w1600",
           "caption": ""
@@ -187,19 +191,15 @@
         {
           "url": "https://drive.google.com/thumbnail?id=1cSHTSL7i8ETXhRT0tg64_leph2_8bXGJ&sz=w1600",
           "caption": ""
-        },
-        {
-          "url": "https://drive.google.com/thumbnail?id=1nvZkAhdp3q7RQ-vDabnwYG5qSWdc-0wc&sz=w1600",
-          "caption": ""
         }
       ],
-      "updatedAt": 1798602595900
+      "updatedAt": 1798617880183
     },
     {
       "id": "alb-don-2",
       "title": "Nàng thơ mùa đông",
       "categoryId": "cat-don",
-      "client": "Nhi",
+      "client": "Yến Nhi",
       "location": "Studio Quận 3 · 2026",
       "subTag": "Studio",
       "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
@@ -226,7 +226,7 @@
           "caption": ""
         }
       ],
-      "updatedAt": 1798615816559
+      "updatedAt": 1798615885086
     },
     {
       "id": "alb-don-3",
@@ -312,51 +312,125 @@
     },
     {
       "id": "alb-don-5",
-      "title": "Ký Ức Phim Cũ",
+      "title": "Mùa Noel",
       "categoryId": "cat-don",
-      "client": "Gia Bảo",
-      "location": "Chung cư cũ Q.1 · 2025",
-      "subTag": "Vintage Film",
-      "exif": "Nikon Z8 · 35mm · f/2 · ISO 400",
-      "story": "Tông màu hoài niệm đậm chất điện ảnh Hồng Kông thập niên 90.",
+      "client": "Tô Thanh Ngân",
+      "location": "Quận 12",
+      "subTag": "Nàng Thơ mùa noel",
+      "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
+      "story": "Giữa sắc trắng tinh khôi của hàng thông phủ tuyết, cô bé mùa đông hiện lên dịu dàng trong chiếc áo len đỏ và khăn choàng ấm áp, mang trọn hơi thở ngọt ngào của mùa Noel.",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Góc ban công chiều"
+          "url": "https://lh3.googleusercontent.com/d/1ilzrIL4ec8--9AHK7NsmdsJVrvj580iS=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Chân dung nam tính"
+          "url": "https://lh3.googleusercontent.com/d/1i6QaclEOBeqq0dWI-i_Jv2FPqDvLGrCd=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Ánh đèn vàng ấm"
+          "url": "https://lh3.googleusercontent.com/d/1lV2BV84dQmtb9TAtReyOiFGEOPQHok-g=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/179psGvNECDQee6bmluS73GBTNUXG2S2j=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1nYoQiU9QNMfhI2iGLgh4iDhcC8P3x4p4=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1HhJty6lGsh-1VhazAy18kPGujUH9MIR7=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1ZzuEUFL4kjg05k0M-q__-50-6jBLHsGa=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/13YdAubI8aUGWYj2_TkP-pUoT_X_FT-w9=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/12DGlSDLqbsohzjWE2DD8cxWbzIbmIUuE=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1rpiQ9WXngs52KSMTz2zmJ8NRLyyNQxXw=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798617248776
     },
     {
       "id": "alb-don-6",
-      "title": "Vườn Hoa Sớm Mai",
+      "title": "Girl dạo phố",
       "categoryId": "cat-don",
-      "client": "Phương Trinh",
-      "location": "Thảo Cầm Viên · 2026",
-      "subTag": "Nàng thơ",
-      "exif": "Nikon Z8 · 85mm · f/1.4 · ISO 100",
+      "client": "Đinh Nhi",
+      "location": "Công Viên 20/10",
+      "subTag": "Nàng Phố",
+      "exif": "Sony FE 50mm F1.8",
       "story": "Trong trẻo và nhẹ nhàng giữa không gian xanh mát buổi sáng.",
       "photos": [
         {
-          "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Nắng mai trong trẻo"
+          "url": "https://lh3.googleusercontent.com/d/1XJXA-oICkhbSNKYP4ka5pePMOT_pmMiw=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Góc nghiêng dịu dàng"
+          "url": "https://lh3.googleusercontent.com/d/1h-oNwwisaWpqNWcMVavS--qNwa3On7Fq=w1600",
+          "caption": ""
         },
         {
-          "url": "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?auto=format&fit=crop&w=1200&q=85",
-          "caption": "Hòa mình cùng thiên nhiên"
+          "url": "https://lh3.googleusercontent.com/d/1vQ_tSykf4zwrLgN9c1BXFuT-oH6rJrit=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1fwxzTRskexRc9ZR14UnWV7b0_h7iCP27=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1LstWSI2_15QJHuuxzH_51HtIRawlKVnz=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1HCWCk4nJqGzLcDGZ093vIBy6sZvKjM1J=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1aEGQgnpk-nYgtur4cL4ZGWz6XoGTRu-j=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/125-DYZ9bxJGJDmc3vLGniOVNyM_uFdGb=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1YFiQpXP_S1QGtw3PjPJHralmkRcubKL6=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1b9dcJ1Hcck_8ltNDAib9gZtgI4sOm0iQ=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1OH_hWiG1CKcpoUJTTl-Rcgk3jo_Nrhd0=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1bsmJ3sBMrJ-EWOQBqItLUy2vrGVOMxtS=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1koi0Zf6Zo1tzGjM31RmZUzyRpy7qR6pl=w1600",
+          "caption": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/d/1GWrTWHfmytSxQauKAWEaqhVnPaM-WIVl=w1600",
+          "caption": ""
         }
-      ]
+      ],
+      "updatedAt": 1798617808377
     },
     {
       "id": "alb-doi-1",
@@ -680,5 +754,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798615819123
+  "updatedAt": 1798617892192
 }
