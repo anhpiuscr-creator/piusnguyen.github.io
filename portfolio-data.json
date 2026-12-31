@@ -121,14 +121,14 @@
         "name": "Chụp Đơn",
         "subLabel": "01 · Solo / Portrait",
         "description": "Chân dung cá nhân, nàng thơ, thời trang đường phố, áo dài & lookbook studio.",
-        "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
         "subTags": [
           "Nàng thơ",
           "Street Style",
           "Studio",
           "Áo dài",
           "Vintage Film"
-        ]
+        ],
+        "cover": "https://lh3.googleusercontent.com/d/1-xLgbS6UQ9wrNOBEaaiztQR12VbatNZT=w1600"
       },
       {
         "id": "cat-doi",
@@ -172,9 +172,9 @@
       "categoryId": "cat-don",
       "client": "Tuấn Thiệu",
       "location": "Quận 5, TP.HCM · 2026",
-      "subTag": "Vingtage Film",
+      "subTag": "Vingtage film,",
       "exif": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
-      "story": "Ánh nắng cuối ngày xuyên qua tán cây cổ thụ trung tâm mang lại sắc vàng điện ảnh.",
+      "story": "Ánh nắng cuối ngày xuyên qua tán cây cổ thụ trung tâm mang lại sắc vàng điện ảnh. \n#vingtage film",
       "photos": [
         {
           "url": "https://drive.google.com/thumbnail?id=1nvZkAhdp3q7RQ-vDabnwYG5qSWdc-0wc&sz=w1600",
@@ -193,7 +193,7 @@
           "caption": ""
         }
       ],
-      "updatedAt": 1798617880183
+      "updatedAt": 1798618022320
     },
     {
       "id": "alb-don-2",
@@ -754,5 +754,5 @@
       "lastLoginAt": null
     }
   ],
-  "updatedAt": 1798617892192
+  "updatedAt": 1798742941429
 }
